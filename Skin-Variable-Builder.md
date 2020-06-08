@@ -2,42 +2,33 @@
 
 SkinVariables provides a tool for skinners to create a variable template which generates variables for multiple containers and/or list items.
 
-To use this feature, create a plain text file in the skin's shortcuts directory  
+To use this feature, create an xml file in the skin's shortcuts directory  
 ```
-kodi/addons/SKINNAME/shortcuts/skinvariables.json
+kodi/addons/SKINNAME/shortcuts/skinvariables.xml
 ```
 
 ## The Template
-In the skinvariables.json you create a template like so
-```json
-[
-    {
-        "name"          : "Image_Poster",
-        "containers"    : [51,52],
-        "listitems"     : {"start": 1, "end": 2},
-        "parent"        : "Control.HasFocus({id})",
-        "values"        : [
-                            {"!String.IsEmpty({listitem}.Art(tvshow.poster))": "$INFO[{listitem}.Art(tvshow.poster)]"},
-                            {"!String.IsEmpty({listitem}.Art(poster))": "$INFO[{listitem}.Art(poster)]"}
-                          ]
-    },
-    {
-        "name"          : "Exp_Poster",
-        "containers"    : [51,52],
-        "listitems"     : {"start": 1, "end": 2},
-        "expression"    : "[!String.IsEmpty({listitem}.Art(poster)) | !String.IsEmpty({listitem}.Art(tvshow.poster))]"
-    }
-]
+In the skinvariables.xml you create a template like so
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <variable name="Image_Poster" containers="51,52" start="1" end="2" parent="Control.HasFocus({id})">
+        <value condition="!String.IsEmpty({listitem}.Art(tvshow.poster))">$INFO[{listitem}.Art(tvshow.poster)]</value>
+        <value condition="!String.IsEmpty({listitem}.Art(poster))">$INFO[{listitem}.Art(poster)]</value>
+    <variable>
+    <expression name="Exp_Poster" containers="51,52" start="1" end="2">[!String.IsEmpty({listitem}.Art(poster)) | !String.IsEmpty({listitem}.Art(tvshow.poster))]</expression>
+</includes>
 ```
+
+| Tag | Purpose |
+| :--- | :--- |
+| "name" | \[required\] The name of the variable or expression to build. One variable/expression will be built for each container specified in the container tag and for each listitem in the range from start tag to end tag. The naming pattern of each variable created is `{name}_C{id}_{pos}` |
+| "containers" | \[optional\] A comma separated list of the containers to build variables for. Variables are also built without a container. |
+| "start" and "end" | \[optional\] The start and end listitem position range to build variables for. A separate variable is built for every listitem position in the range for every specified container. Variables are also built for no listitem position.  |
+| "parent" | \[optional\] Builds a parent variable `{name}_Parent` that selects the container variable based on the rule. |
 
 | Key | Purpose |
 | :--- | :--- |
-| "name" | \[required\] The name of the variable to build. One variable will be built for each specified container and each listitem position in the range specified. Variables follow the naming pattern `{name}_C{containerID}_{listitemposition}` |
-| "containers" | \[optional\] Each of the container IDs that you wish to build a variable for. A variable will also be built without a specified container |
-| "listitems" | \[optional\] Builds a variable for each listitem position in the range. A variable will also be built for a listitem without a specified position. |
-| "values" | \[required\] The rules of the variable. In each pair, the left side is the `<value condition="CONDITION">` and the right side is the resulting value. |
-| "parent" | \[optional\] Builds a parent variable `{name}_Parent` that selects the container variable based on the rule. |
-| "expression" | \[optional\] Use instead of "values" to build expressions instead of variables |
 | {listitem} | Replaced by the specific container and listitem - e.g. in Image_Landscape_C51_5 it will be `Container(51).ListItem(5).` |
 | {listitemabsolute} | Like {listitem} but the absolute position - e.g. `Container(51).ListItemAbsolute(5).` |
 | {listitemnowrap} | Like {listitem} but the nowrap position - e.g. `Container(51).ListItemNoWrap(5).` |
@@ -60,14 +51,14 @@ You can force a rebuild by adding the force argument `runscript(script.skinvaria
 This command will generate a file in the skin's xml folder called `script-skinvariables-includes.xml`  
 You can optionally specify the folder with the folder argument `runscript(script.skinvariables,folder=1080i)`
 
-You need to add this file to your `Includes.xml`  
+Include this file in your `Includes.xml`  
 ```
 <include file="script-skinvariables-includes.xml" />
 ```
 
 A variable for each position in the listitem range and for each container specified will be outputted to that includes file. Additionally, a base variable without any container or position will be built.
 
-For instance, the above will build:
+For instance, the above example will build:
 ```xml
 <variable name="Image_Poster_Parent">
     <value condition="Control.HasFocus(51)">$VAR[Image_Poster_C51]</value>
@@ -110,6 +101,5 @@ For instance, the above will build:
 <expression name="Exp_Poster_C52">[String.IsEmpty(Container(52).ListItem.Art(poster)) + String.IsEmpty(Container(52).ListItem.Art(tvshow.poster))]</expression>
 <expression name="Exp_Poster_C52_1">[String.IsEmpty(Container(52).ListItem(1).Art(poster)) + String.IsEmpty(Container(52).ListItem(1).Art(tvshow.poster))]</expression>
 <expression name="Exp_Poster_C52_2">[String.IsEmpty(Container(52).ListItem(2).Art(poster)) + String.IsEmpty(Container(52).ListItem(2).Art(tvshow.poster))]</expression>
-
 
 ```
