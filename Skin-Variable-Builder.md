@@ -24,7 +24,7 @@ In the skinvariables.xml you create a template like so
 | :--- | :--- |
 | "name" | \[required\] The name of the variable or expression to build. One variable/expression will be built for each container specified in the container tag and for each listitem in the range from start tag to end tag. The naming pattern of each variable created is `{name}_C{id}_{pos}` |
 | "containers" | \[optional\] A comma separated list of the containers to build variables for. Variables are also built without a container. |
-| "start" and "end" | \[optional\] The start and end listitem position range to build variables for. A separate variable is built for every listitem position in the range for every specified container. Variables are also built for no listitem position.  |
+| "start" / "end" | \[optional\] The start and end listitem position range to build variables for. A separate variable is built for every listitem position in the range for every specified container. Variables are also built for no listitem position.  |
 | "parent" | \[optional\] Builds a parent variable `{name}_Parent` that selects the container variable based on the rule. |
 
 | Key | Purpose |
