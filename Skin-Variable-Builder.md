@@ -35,8 +35,17 @@ In the skinvariables.xml you create a template like so
 | {listitemposition} | Like {listitem} but the onscreen position - e.g. `Container(51).ListItemPosition(5).` |
 | {id} | The container ID - e.g. `Container({id}).` |
 | {pos} | The listitem position - e.g. `ListItem({pos})` |
+| {cid} | The container ID name for referencing variables e.g. `$VAR[OtherVariable{cid}]` is `$VAR[OtherVariable_C50]` if id=50; `{cid}` will be empty if container ID is None |
+| {lid} | The listitem position ID name for referencing variables e.g. `$VAR[OtherVariable{lid}]` is `$VAR[OtherVariable_3]` if pos=3; `{lid}` will be empty if listitem position ID is None |
 
-
+NOTE: As of 1.0.2 you can combine the `{cid}` and `{lid}` to reference other variables constructed by skinvariables.
+e.g.
+`$VAR[OtherVariable{cid}{lid}]`
+is
+`$VAR[OtherVariable_C50_3]` if {id}=50 and {pos}=3
+`$VAR[OtherVariable_C50]` if {id}=50 and {pos}=None
+`$VAR[OtherVariable_3]` if {id}=None and {pos}=3
+`$VAR[OtherVariable]` if {id}=None and {pos}=None
 
 ## Building the Variables
 
