@@ -51,14 +51,14 @@ is
 
 To build the variables from the template
 ```
-runscript(script.skinvariables)
+runscript(script.skinvariables,action=buildvariables)
 ```
 
 The script will only build the variables if the template has changed.  
-You can force a rebuild by adding the force argument `runscript(script.skinvariables,force)`
+You can force a rebuild by adding the force argument `runscript(script.skinvariables,action=buildvariables,force)`
 
 This command will generate a file in the skin's xml folder called `script-skinvariables-includes.xml`  
-You can optionally specify the folder with the folder argument `runscript(script.skinvariables,folder=1080i)`
+You can optionally specify the folder with the folder argument `runscript(script.skinvariables,action=buildvariables,folder=1080i)`
 
 Include this file in your `Includes.xml`  
 ```
