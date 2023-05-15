@@ -12,11 +12,11 @@ In the skinvariables.xml you create a template like so
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <variable name="Image_Poster" containers="51,52" start="1" end="2" parent="Control.HasFocus({id})">
+    <variable name="Image_Poster" containers="51,52" start="1" end="2" parent="Control.HasFocus({id})" null_id="True">
         <value condition="!String.IsEmpty({listitem}.Art(tvshow.poster))">$INFO[{listitem}.Art(tvshow.poster)]</value>
         <value condition="!String.IsEmpty({listitem}.Art(poster))">$INFO[{listitem}.Art(poster)]</value>
     <variable>
-    <expression name="Exp_Poster" containers="51,52" start="1" end="2">[!String.IsEmpty({listitem}.Art(poster)) | !String.IsEmpty({listitem}.Art(tvshow.poster))]</expression>
+    <expression name="Exp_Poster" containers="51,52" start="1" end="2" null_id="True">[!String.IsEmpty({listitem}.Art(poster)) | !String.IsEmpty({listitem}.Art(tvshow.poster))]</expression>
 </includes>
 ```
 
@@ -26,6 +26,7 @@ In the skinvariables.xml you create a template like so
 | "containers" | \[optional\] A comma separated list of the containers to build variables for. Variables are also built without a container. |
 | "start" / "end" | \[optional\] The start and end listitem position range to build variables for. A separate variable is built for every listitem position in the range for every specified container. Variables are also built for no listitem position.  |
 | "parent" | \[optional\] Builds a parent variable `{name}_Parent` that selects the container variable based on the rule. |
+| "null_id" | \[optional\] Builds an additional container variable `{name}_Container` using `Container.ListItem` without a container ID. |
 
 | Key | Purpose |
 | :--- | :--- |
@@ -74,6 +75,10 @@ For instance, the above example will build:
     <value condition="Control.HasFocus(52)">$VAR[Image_Poster_C52]</value>
     <value condition="True">$VAR[Image_Poster]</value>
 </variable>
+<variable name="Image_Poster_Container">
+    <value condition="!String.IsEmpty(Container.ListItem.Art(tvshow.poster))">$INFO[Container.ListItem.Art(tvshow.poster)]</value>
+    <value condition="!String.IsEmpty(Container.ListItem.Art(poster))">$INFO[Container.ListItem.Art(poster)]</value>
+</variable>
 <variable name="Image_Poster">
     <value condition="!String.IsEmpty(ListItem.Art(tvshow.poster))">$INFO[ListItem.Art(tvshow.poster)]</value>
     <value condition="!String.IsEmpty(ListItem.Art(poster))">$INFO[ListItem.Art(poster)]</value>
@@ -104,6 +109,7 @@ For instance, the above example will build:
 </variable>
 
 <expression name="Exp_Poster">[String.IsEmpty(ListItem.Art(poster)) + String.IsEmpty(ListItem.Art(tvshow.poster))]</expression>
+<expression name="Exp_Poster_Container">[String.IsEmpty(Container.ListItem.Art(poster)) + String.IsEmpty(Container.ListItem.Art(tvshow.poster))]</expression>
 <expression name="Exp_Poster_C51">[String.IsEmpty(Container(51).ListItem.Art(poster)) + String.IsEmpty(Container(51).ListItem.Art(tvshow.poster))]</expression>
 <expression name="Exp_Poster_C51_1">[String.IsEmpty(Container(51).ListItem(1).Art(poster)) + String.IsEmpty(Container(51).ListItem(1).Art(tvshow.poster))]</expression>
 <expression name="Exp_Poster_C51_2">[String.IsEmpty(Container(51).ListItem(2).Art(poster)) + String.IsEmpty(Container(51).ListItem(2).Art(tvshow.poster))]</expression>
