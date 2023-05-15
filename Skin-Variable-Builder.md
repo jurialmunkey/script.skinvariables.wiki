@@ -23,7 +23,7 @@ In the skinvariables.xml you create a template like so
 | Tag | Purpose |
 | :--- | :--- |
 | "name" | \[required\] The name of the variable or expression to build. One variable/expression will be built for each container specified in the container tag and for each listitem in the range from start tag to end tag. The naming pattern of each variable created is `{name}_C{id}_{pos}` |
-| "containers" | \[optional\] A comma separated list of the containers to build variables for. Variables are also built without a container. |
+| "containers" | \[optional\] A comma separated list of the containers to build variables for. Variables are also built without a container. AS of v1.1.0+ optionally can use an ellipsis `...` to specify a range - e.g. `containers="1...10,20"` will build all container IDs from 1 to 10, as well as container ID 20 |
 | "start" / "end" | \[optional\] The start and end listitem position range to build variables for. A separate variable is built for every listitem position in the range for every specified container. Variables are also built for no listitem position.  |
 | "parent" | \[optional\] Builds a parent variable `{name}_Parent` that selects the container variable based on the rule. |
 | "null_id" | \[optional\] Builds an additional container variable `{name}_Container` using `Container.ListItem` without a container ID. v1.1.1+ |
