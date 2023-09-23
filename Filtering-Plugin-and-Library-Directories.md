@@ -1,9 +1,9 @@
-## Content Path Filter
+# Content Path Filter
 
-v1.1.20+ 
+:bookmark: **v1.1.20+**  
 SkinVariables provides a way to apply advanced filtering to plugin and library directories
 
-### Syntax
+#### Syntax
 
 ```
 plugin://script.skinvariables/?info=get_filter_dir&amp;library=video
@@ -12,24 +12,24 @@ plugin://script.skinvariables/?info=get_filter_dir&amp;library=video
 &amp;&amp;PROTOCOL://DIRECTORY/URL
 ```
 
-Note: The `plugin://URI` examples in this wiki are split onto multiple lines for readability. When used in skin content tags, the URI should be written on a single line.
+❗ The `plugin://URI` examples in this wiki are split onto multiple lines for readability. When used in skin content tags, the URI should be written on a single line.
 
-### Path to Filter
+## Path to Filter
 
 Supply the path to be filtered at the end of the URL with a double-ampersand `&amp;&amp;`.
 
-Example: Get all items in `videodb://movies/titles` that have `Action` in `ListItem.Genre`  
+💡  Get all items in `videodb://movies/titles` that have `Action` in `ListItem.Genre`  
 ```
 plugin://script.skinvariables/?info=get_filter_dir&amp;library=video
 &amp;filter_key=genre&amp;filter_value=Action
 &amp;&amp;videodb://movies/titles/
 ```
 
-### Combining Paths
+#### Combining Paths
 
 Additional paths can be supplied with additional double-ampersands. The extra paths will be combined into one list. Use the optional `&amp;no_label_dupes=True` param to avoid having multiple items with the same label being added.
 
-Example: Get all Action movies from library plus first page from TMDbHelper popular movies
+💡  Get all Action movies from library plus first page from TMDbHelper popular movies
 
 ```
 plugin://script.skinvariables/?info=get_filter_dir&amp;library=video&amp;no_label_dupes=True
@@ -39,19 +39,19 @@ plugin://script.skinvariables/?info=get_filter_dir&amp;library=video&amp;no_labe
 ```
 
 
-### Library Param
+#### Library Param
 
 Use the library param to specify whether content target is `video` or `music` so that the correct infolabels and properties are retrieved.
 
 
-### Optional Exclusion and Filter Parameters
+## Exclusion and Filter Parameters
 
 | Param | Description |
 | :--- | :--- |
 | `filter_key=KEY&amp;filter_value=VALUE` | Only include items where the specified key matches the specified value. |
 | `exclude_key=KEY&amp;exclude_value=VALUE` | Exclude all items that have the specified key that matches the specified value. |
 
-### Examples
+#### Filter Examples
 
 | Examples | Description |
 | :--- | :--- |
@@ -60,7 +60,7 @@ Use the library param to specify whether content target is `video` or `music` so
 | `exclude_key=year&amp;exclude_value=2000&amp;exclude_operator=lt` | By default the standard comparison uses the IN operator to check if the specified VALUE is IN the KEY. The operator can be changed to any [standard python operator](https://docs.python.org/3/library/operator.html). For instance, this exclusion will exclude items where the year is LESS THAN (lt) 2000.  |
 
 
-### Additional Filters
+#### Additional Filters
 
 Additional filters can be supplied by naming the filter with a double underscore `__`
 ```
@@ -68,7 +68,7 @@ filter_key__one=genre&amp;filter_value__one=Action&amp;filter_key__two=studio&am
 ```
 
 
-### Restrictions
+## Restrictions
 
 Some details are not currently available for performance reasons. In particular, cast members are not retrieved.
 
