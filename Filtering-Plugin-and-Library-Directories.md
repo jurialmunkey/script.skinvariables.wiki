@@ -56,7 +56,6 @@ Use the library param to specify whether content target is `video` or `music` so
 | Examples | Description |
 | :--- | :--- |
 | `filter_key=genre&amp;filter_value=Action / Adventure` | Checking for multiple values is possible by using a `/`. For instance, this filter will include items that have Action or Adventure as a genre |
-| `exclude_key=providers&amp;exclude_value=is_empty` | The `is_empty` value can be used to check for empty keys. For instance, this exclusion will exclude items that without a provider. |
 | `exclude_key=year&amp;exclude_value=2000&amp;exclude_operator=lt` | By default the standard comparison uses the IN operator to check if the specified VALUE is IN the KEY. The operator can be changed to any [standard python operator](https://docs.python.org/3/library/operator.html). For instance, this exclusion will exclude items where the year is LESS THAN (lt) 2000.  |
 
 
