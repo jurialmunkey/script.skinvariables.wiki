@@ -1,5 +1,6 @@
 ## Content Path Filter
 
+v1.1.20+ 
 SkinVariables provides a way to apply advanced filtering to plugin and library directories
 
 ### Syntax
