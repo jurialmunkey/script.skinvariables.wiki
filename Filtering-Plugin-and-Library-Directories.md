@@ -41,8 +41,14 @@ plugin://script.skinvariables/?info=get_filter_dir&amp;library=video&amp;no_labe
 
 #### Library Param
 
-Use the library param to specify whether content target is `video` or `music` so that the correct infolabels and properties are retrieved.
+Use the `&amp;library=video` param to specify whether content target is `video` or `music` so that the correct infolabels and properties are retrieved.
 
+
+#### DBType Param
+
+Some dbtypes (e.g. Seasons and Sets) are returned as "unknown" by JSON RPC. This dbtype is converted by default to "video". The dbtype affects the container.content() value and so will affect which viewtypes are returned. 
+
+To counteract this issue, a fallback dbtype can optionally be specified using `&amp;dbtype=season`.
 
 ## Exclusion and Filter Parameters
 
