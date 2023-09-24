@@ -46,9 +46,9 @@ Use the `&amp;library=video` param to specify whether content target is `video` 
 
 #### DBType Param
 
-Some dbtypes (e.g. Seasons and Sets) are returned as "unknown" by JSON RPC. This dbtype is converted by default to "video". The dbtype affects the container.content() value and so will affect which viewtypes are returned. 
+Some library dbtypes (e.g. "season" and "set") are returned as "unknown" by JSONRPC's Files.GetDirectory method. The unknown dbtype is converted by default to "video". 
 
-To counteract this issue, a fallback dbtype can optionally be specified using `&amp;dbtype=season`.
+The incorrect dbtype might affect the viewtypes available and how content behaves, so, to counteract this issue, the `&amp;dbtype=season` param can be used to specify a different fallback dbtype for unknown types.
 
 ## Exclusion and Filter Parameters
 
