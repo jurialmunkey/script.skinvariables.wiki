@@ -1,4 +1,4 @@
-## Search Term History
+## Search Term History (Script)
 
 SkinVariables allows for storing a history of search terms in a Skin.String or Window.Property
 
@@ -29,7 +29,7 @@ If a term already exists in the history, it is moved to the first position.
 ## String Splitter (Container)
 
 ```
-<content>plugin://script.skinvariables/?info=get_split_string&amp;infolabel=Skin.String(SKINSTRING)</content>
+plugin://script.skinvariables/?info=get_split_string&amp;infolabel=Skin.String(SKINSTRING)
 ```
 
 Splits a string into a list of ListItems where ListItem.Label contains the split term. The `infolabel=` can be any infolabel that would go inside `$INFO[]`
@@ -44,9 +44,79 @@ Splits a string into a list of ListItems where ListItem.Label contains the split
 💡 Example: Split Genres into a List
 
 ```
-<content>plugin://script.skinvariables/?info=get_split_string&amp;infolabel=ListItem.Genre&amp;separator=' / '</content>
+plugin://script.skinvariables/?info=get_split_string&amp;infolabel=ListItem.Genre&amp;separator=' / '
 ```
 
 
+## Get Container Labels (Container)
+
+```
+plugin://script.skinvariables/?info=get_container_labels&amp;containers=CONTAINERID&amp;infolabel=INFOLABEL
+```
+
+Gets all unique values for the specified container IDs as a List of ListItems. Multiple container IDs can be specified by separating with a `+`
 
 
+
+💡 Example: List all studios for all items in containers 5001 and 5002
+
+```
+plugin://script.skinvariables/?info=get_container_labels&amp;containers=5001+5002&amp;infolabel=ListItem.Studio
+```
+
+📚 Optionally the container can also be filtered using [filter_value and exclude_value params](https://github.com/jurialmunkey/script.skinvariables/wiki/Filtering-Plugin-and-Library-Directories#exclusion-and-filter-parameters). Useful if you want to provide an edit control to narrow down results.
+
+
+## Set Player Subtitle/Audio Stream (Script)
+
+```
+Runscript(set_player_subtitle=X)
+Runscript(set_player_audiostream=X)
+```
+
+Sets the audio or subtitle stream for the currently playing video to `X` where X is the number of the stream.
+
+## Get Player Subtitle/Audio Streams (Container)
+
+```
+plugin://script.skinvariables/?info=get_player_streams&amp;stream_type=subtitle
+plugin://script.skinvariables/?info=get_player_streams&amp;stream_type=audio
+```
+
+Gets a list of subtitles or audio streams for the currently playing video.
+
+## Set Edit Control (Script)
+
+```
+RunScript(script.skinvariables,set_editcontrol=EDITID,text=TEXT,setfocus=RETURNID,setfocus_wait=00:00)
+```
+
+Inputs the TEXT into the edit control at EDITID and then returns focus to RETURNID after the specified wait. The setfocus params are optional and can be removed if you want focus to stay on the edit control.
+
+## Set Tag to DBID (Script)
+
+```
+RunScript(script.skinvariables,set_dbid_tag=TAGNAME,dbtype=DBTYPE,dbid=DBID)
+```
+
+Create a tag called TAGNAME for the library item of the specified DBID and DBTYPE. Only works for `dbtype=movie` and `dbtype=tvshow`
+
+
+## Get Number Sum (Container)
+
+```
+plugin://script.skinvariables/?info=get_number_sum&amp;expression=5+12+7
+```
+
+Adds the specified numbers together and outputs to ListItem.Label  
+
+💡 Example: Sum of `Container(5001).NumItems` and `Container(5002).NumItems`
+```
+plugin://script.skinvariables/?info=get_number_sum&amp;expression=0$INFO[Container(5001).NumItems,+,]$INFO[Container(5002).NumItems,+,]
+```
+
+📚 To subtract numbers use `+-` to add a negative number.  
+💡 Example: Subtract `Container(5002).NumItems` from `Container(5001).NumItems`
+```
+plugin://script.skinvariables/?info=get_number_sum&amp;expression=0$INFO[Container(5001).NumItems,+,]$INFO[Container(5002).NumItems,+-,]
+```
