@@ -49,7 +49,7 @@ plugin://script.skinvariables/?info=get_split_string&amp;infolabel=ListItem.Genr
 ```
 
 
-## Get Container Labels (Container)
+## Get List of Container ListItem Infolabels (Container)
 
 Gets all unique values for the specified container IDs as a List of ListItems. Multiple container IDs can be specified by separating with a `+`
 
