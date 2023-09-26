@@ -28,11 +28,12 @@ If a term already exists in the history, it is moved to the first position.
 
 ## String Splitter (Container)
 
+Splits a string into a list of ListItems where ListItem.Label contains the split term. The `infolabel=` can be any infolabel that would go inside `$INFO[]`
+
 ```
 plugin://script.skinvariables/?info=get_split_string&amp;infolabel=Skin.String(SKINSTRING)
 ```
 
-Splits a string into a list of ListItems where ListItem.Label contains the split term. The `infolabel=` can be any infolabel that would go inside `$INFO[]`
 
 #### Optional Params
 
@@ -50,13 +51,11 @@ plugin://script.skinvariables/?info=get_split_string&amp;infolabel=ListItem.Genr
 
 ## Get Container Labels (Container)
 
+Gets all unique values for the specified container IDs as a List of ListItems. Multiple container IDs can be specified by separating with a `+`
+
 ```
 plugin://script.skinvariables/?info=get_container_labels&amp;containers=CONTAINERID&amp;infolabel=INFOLABEL
 ```
-
-Gets all unique values for the specified container IDs as a List of ListItems. Multiple container IDs can be specified by separating with a `+`
-
-
 
 💡 Example: List all studios for all items in containers 5001 and 5002
 
@@ -69,29 +68,34 @@ plugin://script.skinvariables/?info=get_container_labels&amp;containers=5001+500
 
 ## Set Player Subtitle/Audio Stream (Script)
 
+Sets the audio or subtitle stream for the currently playing video to `X` where X is the number of the stream.
+
 ```
 Runscript(set_player_subtitle=X)
 Runscript(set_player_audiostream=X)
 ```
 
-Sets the audio or subtitle stream for the currently playing video to `X` where X is the number of the stream.
+
 
 ## Get Player Subtitle/Audio Streams (Container)
+
+Gets a list of subtitles or audio streams for the currently playing video.
 
 ```
 plugin://script.skinvariables/?info=get_player_streams&amp;stream_type=subtitle
 plugin://script.skinvariables/?info=get_player_streams&amp;stream_type=audio
 ```
 
-Gets a list of subtitles or audio streams for the currently playing video.
+
 
 ## Set Edit Control (Script)
+
+Inputs the TEXT into the edit control at EDITID and then returns focus to RETURNID after the specified wait. The setfocus params are optional and can be removed if you want focus to stay on the edit control.
 
 ```
 RunScript(script.skinvariables,set_editcontrol=EDITID,text=TEXT,setfocus=RETURNID,setfocus_wait=00:00)
 ```
 
-Inputs the TEXT into the edit control at EDITID and then returns focus to RETURNID after the specified wait. The setfocus params are optional and can be removed if you want focus to stay on the edit control.
 
 ## Set Tag to DBID (Script)
 
@@ -104,11 +108,11 @@ Create a tag called TAGNAME for the library item of the specified DBID and DBTYP
 
 ## Get Number Sum (Container)
 
+Adds the specified numbers together and outputs to ListItem.Label  
+
 ```
 plugin://script.skinvariables/?info=get_number_sum&amp;expression=5+12+7
 ```
-
-Adds the specified numbers together and outputs to ListItem.Label  
 
 💡 Example: Sum of `Container(5001).NumItems` and `Container(5002).NumItems`
 ```
@@ -119,4 +123,83 @@ plugin://script.skinvariables/?info=get_number_sum&amp;expression=0$INFO[Contain
 💡 Example: Subtract `Container(5002).NumItems` from `Container(5001).NumItems`
 ```
 plugin://script.skinvariables/?info=get_number_sum&amp;expression=0$INFO[Container(5001).NumItems,+,]$INFO[Container(5002).NumItems,+-,]
+```
+
+
+
+
+## Get DBTYPE Details (Container)
+
+Retrieve additional details about an item from the library via JSON RPC.  Values are stored in `Container(ID).ListItem.Property(PROPERTYNAME)`
+
+```
+plugin://script.skinvariables/?info=get_dbitem_movieset_details&amp;dbid=DBID
+plugin://script.skinvariables/?info=get_dbitem_movie_details&amp;dbid=DBID
+plugin://script.skinvariables/?info=get_dbitem_tvshow_details&amp;dbid=DBID
+plugin://script.skinvariables/?info=get_dbitem_season_details&amp;dbid=DBID
+plugin://script.skinvariables/?info=get_dbitem_episode_details&amp;dbid=DBID
+plugin://script.skinvariables/?info=get_dbitem_addon_details&amp;dbid=DBID
+```
+
+💡 Example: Get more details about a Movie
+```
+plugin://script.skinvariables/?info=get_dbitem_movie_details&amp;dbid=$INFO[Container(50).ListItem.DBID]
+```
+
+📚 Details retrieved for each dbtype
+
+| DBType | Details |
+| :--- | :--- |
+| movie | `title` `plot` `genre` `director` `writer` `studio` `cast` `country` `fanart` `thumbnail` `tag` `art` `ratings` |
+| tvshow | `title` `plot` `genre` `studio` `cast` `fanart` `thumbnail` `tag` `art` `ratings` `runtime` |
+| season | `title` `plot` `fanart` `thumbnail` `tvshowid` `art` |
+| episode | `title` `plot` `writer` `director` `cast` `fanart` `thumbnail` `tvshowid` `art` `seasonid` `ratings` |
+| set | `title` `plot` `playcount` `fanart` `thumbnail` `art` |
+| addon | `name` `version` `summary` `description` `path` `author` `thumbnail` `disclaimer` `fanart` `dependencies` `broken` `extrainfo` `rating` `enabled` `installed` `deprecated` |
+
+📚 Details are placed in properties
+```
+$INFO[Container(ID).ListItem.Property(plot)]
+$INFO[Container(ID).ListItem.Property(title)]
+```
+
+📚 Details with child attributes are referenced with a dot separator:
+```
+$INFO[Container(ID).ListItem.Property(art.poster)]
+$INFO[Container(ID).ListItem.Property(ratings.imdb.rating)]
+$INFO[Container(ID).ListItem.Property(ratings.imdb.votes)]
+```
+
+📚 Details which can have multiple values are referenced by index:
+```
+$INFO[Container(ID).ListItem.Property(genre.0)]
+$INFO[Container(ID).ListItem.Property(genre.1)]
+$INFO[Container(ID).ListItem.Property(genre.count)]
+$INFO[Container(ID).ListItem.Property(director.0)]
+$INFO[Container(ID).ListItem.Property(director.1)]
+$INFO[Container(ID).ListItem.Property(director.count)]
+```
+
+📚 Details which can have multiple values with child attributes are referenced by index and dot notation:
+```
+$INFO[Container(ID).ListItem.Property(cast.0.name)]
+$INFO[Container(ID).ListItem.Property(cast.0.role)]
+$INFO[Container(ID).ListItem.Property(cast.0.thumbnail)]
+$INFO[Container(ID).ListItem.Property(cast.1.name)]
+$INFO[Container(ID).ListItem.Property(cast.1.role)]
+$INFO[Container(ID).ListItem.Property(cast.1.thumbnail)]
+$INFO[Container(ID).ListItem.Property(cast.count)]
+```
+
+
+📚 Sets also retrieve subdetails about each movieid inside the set
+```
+$INFO[Container(ID).ListItem.Property(movies.count)]
+$INFO[Container(ID).ListItem.Property(movies.1.label)]
+$INFO[Container(ID).ListItem.Property(movies.1.item.plot)]
+$INFO[Container(ID).ListItem.Property(movies.1.item.art.fanart)]
+$INFO[Container(ID).ListItem.Property(movies.1.item.ratings.imdb.rating)]
+$INFO[Container(ID).ListItem.Property(movies.1.item.genre.0)]
+$INFO[Container(ID).ListItem.Property(movies.1.item.cast.0.name)]
+
 ```
