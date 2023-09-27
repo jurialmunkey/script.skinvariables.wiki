@@ -160,7 +160,7 @@ Checks if file exists and optionally saves path to window property if it does.
 
 📝  The params `window_prop` and `window_id` are optional.
 
-📚 Multiple paths can be specified using double ampersand `&amp;&amp;` with each path added to its own listitem and window property:
+📚 Multiple paths can be specified using double ampersand `&amp;&amp;` with each path added to its own listitem and property:
 
 The listitem folderpath and window property are filled if the path exists; otherwise they are cleared.
 
