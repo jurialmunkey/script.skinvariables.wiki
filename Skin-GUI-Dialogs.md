@@ -13,10 +13,10 @@ Options should be comma separated after DIALOG in RunScript command
 
 | Name | Window | Options |
 | :--- | :--- | :--- |
-| ok | DialogConfirm.xml | `heading=string` `message=string` |
-| yesno | DialogConfirm.xml | `heading=string` `message=string` `nolabel=string` `yeslabel=string` `autoclose=integer` `defaultbutton=integer` |
-| yesnocustom | DialogConfirm.xml | `heading=string` `message=string` `nolabel=string` `yeslabel=string` `customlabel=string` `autoclose=integer` `defaultbutton=integer` |
-| textviewer | DialogTextViewer.xml | `heading=string` `text=string` |
+| ok | DialogConfirm.xml | `heading=string` `message=string` `load_file` |
+| yesno | DialogConfirm.xml | `heading=string` `message=string` `nolabel=string` `yeslabel=string` `autoclose=integer` `defaultbutton=integer`  `load_file` |
+| yesnocustom | DialogConfirm.xml | `heading=string` `message=string` `nolabel=string` `yeslabel=string` `customlabel=string` `autoclose=integer` `defaultbutton=integer`  `load_file` |
+| textviewer | DialogTextViewer.xml | `heading=string` `text=string`  `load_file` |
 | notification | DialogNotification.xml | `heading=string` `message=string` `icon=string` `time=integer` `sound=true/false` |
 | numeric | DialogNumeric.xml | `heading=string` `defaultt=string` `type=integer` `bHiddenInput=true/false` |
 | input | DialogKeyboard.xml | `heading=string` `defaultt=string` `type=integer` `option=integer` `autoclose=integer` |
@@ -28,6 +28,13 @@ Options should be comma separated after DIALOG in RunScript command
 
 
 📝 Values for timers such as time or autoclose are in milliseconds
+
+📚 The `load_file` param allows loading a text file as message/text
+
+💡 Example: Load skin LICENSE.txt in textviewer:
+```
+RunScript(script.skinvariables,run_dialog=textviewer,text=special://skin/LICENSE.txt,load_file)
+```
 
 
 **Executebuiltin Using Selected Value**
@@ -53,7 +60,6 @@ RunScript(script.skinvariables,run_dialog=select,list=Always / Never / Clear,"ex
 ```
 
 📚 Executebuiltin commands can be chained with double pipe `||`  
-🔖 v1.1.26+
 
 ```
 RunScript(script.skinvariables,run_dialog=select,list=Always / Never / Clear,"executebuiltin_2=Skin.Reset(Choice)||Notification(Cleared,Reset Choice)","executebuiltin=Skin.SetString(Choice,{v})||Notification(Set,Choice {v})")
