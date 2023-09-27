@@ -2,7 +2,7 @@
 
 SkinVariables allows for storing a history of search terms in a Skin.String or Window.Property
 
-### Add Search Term
+**Add Search Term**
 
 ```
 RunScript(script.skinvariables,add_skinstring_history=SKINSTRING,value=SEARCHTERM)
@@ -13,7 +13,7 @@ Replace SEARCHTERM with the value to put into the search history.
 
 If a term already exists in the history, it is moved to the first position.
 
-#### Optional Params
+**Optional Params**
 
 | Param | Description |
 | :--- | :--- |
@@ -35,7 +35,7 @@ plugin://script.skinvariables/?info=get_split_string&amp;infolabel=Skin.String(S
 ```
 
 
-#### Optional Params
+**Optional Params**
 
 | Param | Description |
 | :--- | :--- |
@@ -126,7 +126,27 @@ plugin://script.skinvariables/?info=get_number_sum&amp;expression=0$INFO[Contain
 ```
 
 
+## Get Encoded String (Container)
 
+Encodes the string using urlquote_plus routine and optionally saves to window property.
+
+```
+<content>plugin://script.skinvariables/?info=get_encoded_string&amp;window_prop=MyEncodedString&amp;window_id=Home&amp;&amp;Umläuts,‡†Special Characters</content>
+```
+
+📚 Use RunPlugin if onclick is preferred
+```
+<onclick>RunPlugin("plugin://script.skinvariables/?info=get_encoded_string&amp;window_prop=MyEncodedString&amp;window_id=Home&amp;&amp;Umläuts,‡†Special Characters")</onclick>
+```
+
+Multiple strings can be specified using double ampersand `&amp;&amp;`  
+Each string is added to its own listitem and window property:
+```
+$INFO[Container(ID).ListItemAbsolute(0).Label]
+$INFO[Container(ID).ListItemAbsolute(1).Label]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.0)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1)]
+```
 
 ## Get DBTYPE Details (Container)
 
