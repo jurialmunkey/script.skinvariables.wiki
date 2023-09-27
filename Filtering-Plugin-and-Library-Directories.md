@@ -1,9 +1,9 @@
-# Content Path Filter
+## Content Path Filter
 
 :bookmark: **v1.1.20+**  
 SkinVariables provides a way to apply advanced filtering to plugin and library directories
 
-#### Syntax
+**Syntax**
 
 ```
 plugin://script.skinvariables/?info=get_filter_dir&amp;library=video
@@ -25,7 +25,7 @@ plugin://script.skinvariables/?info=get_filter_dir&amp;library=video
 &amp;&amp;videodb://movies/titles/
 ```
 
-#### Combining Paths
+**Combining Paths**
 
 Additional paths can be supplied with additional double-ampersands. The extra paths will be combined into one list. Use the optional `&amp;no_label_dupes=True` param to avoid having multiple items with the same label being added.
 
@@ -39,12 +39,12 @@ plugin://script.skinvariables/?info=get_filter_dir&amp;library=video&amp;no_labe
 ```
 
 
-#### Library Param
+**Library Param**
 
 Use the `&amp;library=video` param to specify whether content target is `video` or `music` so that the correct infolabels and properties are retrieved.
 
 
-#### DBType Param
+**DBType Param**
 
 Some library dbtypes (e.g. "season" and "set") are returned as "unknown" by JSONRPC's Files.GetDirectory method. The unknown dbtype is converted by default to "video". 
 
@@ -57,7 +57,7 @@ The incorrect dbtype might affect the viewtypes available and how content behave
 | `filter_key=KEY&amp;filter_value=VALUE` | Only include items where the specified key matches the specified value. |
 | `exclude_key=KEY&amp;exclude_value=VALUE` | Exclude all items that have the specified key that matches the specified value. |
 
-#### Filter Examples
+**Filter Examples**
 
 | Examples | Description |
 | :--- | :--- |
@@ -65,7 +65,7 @@ The incorrect dbtype might affect the viewtypes available and how content behave
 | `exclude_key=year&amp;exclude_value=2000&amp;exclude_operator=lt` | By default the standard comparison uses the IN operator to check if the specified VALUE is IN the KEY. The operator can be changed to any [standard python operator](https://docs.python.org/3/library/operator.html). For instance, this exclusion will exclude items where the year is LESS THAN (lt) 2000.  |
 
 
-#### Additional Filters
+**Additional Filters**
 
 Additional filters can be supplied by naming the filter with a double underscore `__`
 ```
