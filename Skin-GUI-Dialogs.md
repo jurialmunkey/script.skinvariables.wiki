@@ -32,7 +32,7 @@ Options should be comma separated after DIALOG in RunScript command
 📝 Values for timers such as time or autoclose are in milliseconds
 
 
-### Executebuiltin Using Selected Value
+**Executebuiltin Using Selected Value**
 
 You may wish to run a Kodi builtin on a successful selection from a dialog. To do so, use the `"executebuiltin=Builtin()"` param. The value returned by a list or confirmation dialog can be substituted by adding `{v}` for the value or `{x} for the index.
 
@@ -44,7 +44,7 @@ RunScript(script.skinvariables,run_dialog=select,list=$INFO[ListItem.Genre],head
 ```
 
 
-#### Specific Executebuiltin Actions per Choice
+**Specific Executebuiltin Actions per Choice**
 
 You may also wish to define specific actions per selection. To do so, use the `executebuiltin_x=` where "x" is the number of the index of the choice
 
@@ -63,7 +63,7 @@ RunScript(script.skinvariables,run_progressdialog,background)
 
 Opens `DialogExtendedProgressBar.xml` if the `background` param is specified. Otherwise opens `DialogConfirm.xml` with progressbar.
 
-#### Optional Params
+**Optional Params**
 
 | Param | Description |
 | :--- | :--- |
