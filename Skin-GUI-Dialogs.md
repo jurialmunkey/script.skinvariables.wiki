@@ -1,10 +1,8 @@
-## GUI Dialogs
+## Standard Dialogs
 
 🔖 v1.1.25+
 
-SkinVariables provides access to several standard Kodi GUI dialogs such as DialogSelect and DialogConfirm
-
-## Standard Dialogs
+SkinVariables provides access to several standard Kodi GUI dialogs such as DialogSelect, DialogConfirm, DialogTextViewer
 
 ```
 RunScript(script.skinvariables,run_dialog=DIALOG)
