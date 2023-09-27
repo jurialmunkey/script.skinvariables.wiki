@@ -48,6 +48,7 @@ plugin://script.skinvariables/?info=get_split_string&amp;infolabel=Skin.String(S
 plugin://script.skinvariables/?info=get_split_string&amp;infolabel=ListItem.Genre&amp;separator=' / '
 ```
 
+📝  Use optional params `window_prop=` and `window_id=` to set output to `Window(WINDOW_ID).Property(WINDOW_PROP.X)`
 
 ## Get List of Container ListItem Infolabels (Container)
 
@@ -124,6 +125,8 @@ plugin://script.skinvariables/?info=get_number_sum&amp;expression=0$INFO[Contain
 ```
 plugin://script.skinvariables/?info=get_number_sum&amp;expression=0$INFO[Container(5001).NumItems,+,]$INFO[Container(5002).NumItems,+-,]
 ```
+
+📝  Use optional params `window_prop=` and `window_id=` to set output to window property.
 
 
 ## Get Encoded String (Container)
