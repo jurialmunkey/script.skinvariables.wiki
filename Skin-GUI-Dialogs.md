@@ -24,9 +24,9 @@ Options should be comma separated after DIALOG in RunScript command
 | input | DialogKeyboard.xml | `heading=string` `defaultt=string` `type=integer` `option=integer` `autoclose=integer` |
 | browse | FileBrowser.xml | `heading=string` `shares=string` `mask=string` `defaultt=string` `type=integer` `useThumbs=true/false` `treatAsFolder=true/false` `enableMultiple=true/false` |
 | colorpicker | DialogColorPicker.xml | `heading=string` `selectedcolor=string` `colorfile=string` |
-| contextmenu | DialogContextMenu.xml | `list=item00 / item01 / item02 etc.` |
-| select | DialogSelect.xml | `heading=string` `list=item00 / item01 / item02 etc.` `autoclose=integer` `preselect=integer` |
-| multiselect | DialogSelect.xml | `heading=string` `list=item00 / item01 / item02 etc.` `autoclose=integer` `preselect=integer` |
+| contextmenu | DialogContextMenu.xml | `list=item00 / item01 / item02 etc.` `separator=' / '`|
+| select | DialogSelect.xml | `heading=string` `list=item00 / item01 / item02 etc.` `separator=' / '` `autoclose=integer` `preselect=integer` |
+| multiselect | DialogSelect.xml | `heading=string` `list=item00 / item01 / item02 etc.` `separator=' / '` `autoclose=integer` `preselect=integer` |
 
 
 📝 Values for timers such as time or autoclose are in milliseconds
