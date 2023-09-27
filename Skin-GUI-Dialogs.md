@@ -54,8 +54,8 @@ You may also wish to define specific actions per selection. To do so, use the `e
 RunScript(script.skinvariables,run_dialog=select,list=Always / Never / Clear,"executebuiltin_2=Skin.Reset(Choice)","executebuiltin=Skin.SetString(Choice,{v})")
 ```
 
-🔖 v1.1.26+  
-📚 Executebuiltin commands can be chained with double pipe `||`
+📚 Executebuiltin commands can be chained with double pipe `||`  
+🔖 v1.1.26+
 
 ```
 RunScript(script.skinvariables,run_dialog=select,list=Always / Never / Clear,"executebuiltin_2=Skin.Reset(Choice)||Notification(Cleared,Reset Choice)","executebuiltin=Skin.SetString(Choice,{v})||Notification(Set,Choice {v})")
