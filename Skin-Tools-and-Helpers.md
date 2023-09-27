@@ -134,18 +134,46 @@ Encodes the string using urlquote_plus routine and optionally saves to window pr
 <content>plugin://script.skinvariables/?info=get_encoded_string&amp;window_prop=MyEncodedString&amp;window_id=Home&amp;&amp;Umläuts,‡†Special Characters</content>
 ```
 
-📚 Use RunPlugin if onclick is preferred
-```
-<onclick>RunPlugin("plugin://script.skinvariables/?info=get_encoded_string&amp;window_prop=MyEncodedString&amp;window_id=Home&amp;&amp;Umläuts,‡†Special Characters")</onclick>
-```
+📝  The params `window_prop` and `window_id` are optional.
 
-Multiple strings can be specified using double ampersand `&amp;&amp;`  
-Each string is added to its own listitem and window property:
+📚 Multiple strings can be specified using double ampersand `&amp;&amp;` with each string added to its own listitem and window property:
 ```
 $INFO[Container(ID).ListItemAbsolute(0).Label]
 $INFO[Container(ID).ListItemAbsolute(1).Label]
 $INFO[Window(WINDOW_ID).Property(WINDOW_PROP.0)]
 $INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1)]
+```
+
+📚 Use RunPlugin if onclick is preferred
+```
+<onclick>RunPlugin("plugin://script.skinvariables/?info=get_encoded_string&amp;window_prop=MyEncodedString&amp;window_id=Home&amp;&amp;Umläuts,‡†Special Characters")</onclick>
+```
+
+
+## Check File Exists (Container)
+
+Checks if file exists and optionally saves path to window property if it does.
+
+```
+<content>plugin://script.skinvariables/?info=get_file_exists&amp;window_prop=MyFile&amp;window_id=Home&amp;&amp;special://skin/LICENSE.txt</content>
+```
+
+📝  The params `window_prop` and `window_id` are optional.
+
+📚 Multiple paths can be specified using double ampersand `&amp;&amp;` with each path added to its own listitem and window property:
+
+The listitem folderpath and window property are filled if the path exists; otherwise they are cleared.
+
+```
+$INFO[Container(ID).ListItemAbsolute(0).FolderPath]
+$INFO[Container(ID).ListItemAbsolute(1).FolderPath]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.0)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1)]
+```
+
+📚 Use RunPlugin if onclick is preferred
+```
+<onclick>RunPlugin("plugin://script.skinvariables/?info=get_encoded_string&amp;window_prop=MyEncodedString&amp;window_id=Home&amp;&amp;Umläuts,‡†Special Characters")</onclick>
 ```
 
 ## Get DBTYPE Details (Container)
