@@ -61,7 +61,7 @@ plugin://script.skinvariables/?info=get_container_labels&amp;containers=CONTAINE
 💡 Example: List all studios for all items in containers 5001 and 5002
 
 ```
-plugin://script.skinvariables/?info=get_container_labels&amp;containers=5001+5002&amp;infolabel=ListItem.Studio
+plugin://script.skinvariables/?info=get_container_labels&amp;containers=5001+5002&amp;infolabel=Studio
 ```
 
 📚 Optionally the container can also be filtered using [filter_value and exclude_value params](https://github.com/jurialmunkey/script.skinvariables/wiki/Filtering-Plugin-and-Library-Directories#exclusion-and-filter-parameters). Useful if you want to provide an edit control to narrow down results.
