@@ -64,17 +64,23 @@ plugin://script.skinvariables/?info=get_container_labels&amp;containers=CONTAINE
 plugin://script.skinvariables/?info=get_container_labels&amp;containers=5001+5002&amp;infolabel=Studio&amp;numitems=$INFO[Container(5001).NumItems]+$INFO[Container(5002).NumItems]
 ```
 
-📚 Optionally the container can also be filtered using [filter_value and exclude_value params](https://github.com/jurialmunkey/script.skinvariables/wiki/Filtering-Plugin-and-Library-Directories#exclusion-and-filter-parameters). Useful if you want to provide an edit control to narrow down results.
-
 ❗ Important: The "numitems=" param is not used internally but must be supplied to trick Kodi into refreshing the container by changing the content path when the parent container changes. The value can be anything which will change when you need the container to update.
-
-📝 As of v1.1.27+ this method can be used with the optional `window_prop=PROPERTY` and `window_id=ID` params to output the values to `Window(ID).Property(PROPERTY.X)` properties. Additionally, the full list separated by slashes `/` will be outputted to `Window(ID).Property(PROPERTY)`
-
 
 📚 Use RunPlugin if onclick is preferred
 ```
-<onclick>RunPlugin(plugin://script.skinvariables/?info=get_container_labels&amp;containers=5001+5002&amp;infolabel=Studio&amp;numitems=$INFO[Container(5001).NumItems]+$INFO[Container(5002).NumItems]&amp;window_property=MyStudios&amp;window_id=Home)</onclick>
+<onclick>RunPlugin(plugin://script.skinvariables/?info=get_container_labels&amp;containers=5001+5002&amp;infolabel=Studio&amp;window_property=MyStudios&amp;window_id=Home)</onclick>
 ```
+
+| Param | Description |
+| :--- | :--- |
+| `containers=ID` | Required. The parent `Container(ID)` to retrieve the labels from. Multiple container IDs separated with `+` |
+| `infolabel=INFOLABEL` | Required. The `Container(ID).Listitem.INFOLABEL` to retrieve from the parent containers. Multiple infolabels separated with `+` |
+| `label2=INFOLABEL` | Optional. The`Container(ID).Listitem.INFOLABEL` is added to `ListItem.Label2`. |
+| `thumb=INFOLABEL` | Optional. The `Container(ID).Listitem.INFOLABEL` artwork is added to `ListItem.Icon` and `ListItem.Art(thumb)` |
+| `window_prop=PROPERTY&amp;window_id=ID` | Optional. Each infolabel is output to `Window(ID).Property(PROPERTY.X)` properties. Additionally, the full list separated by slashes `/` will be outputted to `Window(ID).Property(PROPERTY)` |
+| `contextmenu=LABEL;BUILTIN;;LABEL;BUILTIN` | Optional. Generates a context menu for each item. Use `{label}` `{thumb}` `{label2}` to add those labels to the context menu label and builtins. For example `contextmenu=Image for {label};Notification({label},{thumb})` will provide a context menu with the option "Image for X" that pops up a notification with the label and thumb for that item. |
+
+📝  Optionally the container can also be filtered using [filter_value and exclude_value params](https://github.com/jurialmunkey/script.skinvariables/wiki/Filtering-Plugin-and-Library-Directories#exclusion-and-filter-parameters). Useful if you want to provide an edit control to narrow down results.
 
 
 ## Set Player Subtitle/Audio Stream (Script)
