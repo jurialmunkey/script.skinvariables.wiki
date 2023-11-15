@@ -56,7 +56,7 @@ In the "rules" section, you define the rules for each viewtype:
 | "rule" | The visibility condition to be used |
 | "viewtypes" | Which view IDs the user can select from for this rule |
 | "library" | Which view ID is set as default for this rule |
-| "plugin" | Optional. Sets a different default view for this rule if a plugin |
+| "plugins" | Optional. Sets a different default view for this rule if a plugin |
 
 When the script runs it will generate the expressions based upon the rules.
 
