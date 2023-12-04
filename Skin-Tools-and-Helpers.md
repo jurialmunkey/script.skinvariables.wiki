@@ -105,6 +105,27 @@ plugin://script.skinvariables/?info=get_player_streams&amp;stream_type=audio
 
 
 
+## Get JSON RPC (Container)
+
+Run a JSON RPC command and output the return values to a listitem. Optionally can output to window properties. 
+
+```
+plugin://script.skinvariables/?info=get_jsonrpc&amp;method=method&amp;param=value
+
+```
+
+💡 Example: Call the Settings.GetSettingValue method and retrieve the setting for myvideos.selectaction. The setting value will be output to `ListItem.Property(value)`
+
+```
+plugin://script.skinvariables/?info=get_jsonrpc&amp;method=Settings.GetSettingValue&amp;setting=myvideos.selectaction
+```
+
+📚 Use RunPlugin if onclick is preferred. In this example the setting value will be output to `Window(Home).Property(KodiSetting.DefaultSelectAction.Value)`
+
+```
+<onclick>RunPlugin(plugin://script.skinvariables/?info=get_jsonrpc&amp;method=Settings.GetSettingValue&amp;setting=myvideos.selectaction&amp;window_prop=KodiSetting.DefaultSelectAction&amp;window_id=Home)</onclick>
+```
+
 ## Set Edit Control (Script)
 
 Inputs the TEXT into the edit control at EDITID and then returns focus to RETURNID after the specified wait. The setfocus params are optional and can be removed if you want focus to stay on the edit control.
