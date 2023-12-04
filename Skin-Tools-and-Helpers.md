@@ -109,12 +109,14 @@ plugin://script.skinvariables/?info=get_player_streams&amp;stream_type=audio
 
 Run a JSON RPC command and output the return values to a listitem. Optionally can output to window properties. 
 
+See JSON RPC documentation: https://kodi.wiki/view/JSON-RPC_API/v12
+
 ```
 plugin://script.skinvariables/?info=get_jsonrpc&amp;method=method&amp;param=value
 
 ```
 
-💡 Example: Call the Settings.GetSettingValue method and retrieve the setting for myvideos.selectaction. The setting value will be output to `ListItem.Property(value)`
+💡 Example: Call the [Settings.GetSettingValue](https://kodi.wiki/view/JSON-RPC_API/v12#Settings.GetSettingValue) method and retrieve the setting for myvideos.selectaction. The setting value will be output to `ListItem.Property(value)`
 
 ```
 plugin://script.skinvariables/?info=get_jsonrpc&amp;method=Settings.GetSettingValue&amp;setting=myvideos.selectaction
