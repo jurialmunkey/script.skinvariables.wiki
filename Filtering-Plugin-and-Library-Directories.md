@@ -72,6 +72,38 @@ Additional filters can be supplied by naming the filter with a double underscore
 filter_key__one=genre&amp;filter_value__one=Action&amp;filter_key__two=studio&amp;filter_value__two=HBO
 ```
 
+## Sorting Parameters
+
+| Param | Description |
+| :--- | :--- |
+| `sort_by=year&amp;sort_how=desc` | Sort items according to the value of the specified key. By default will be sorted in ascending order. Specify the `sort_how=desc` param to reverse sort order. |
+
+
+## Filter as a file
+SkinVariables allows saving your filter params to a JSON formatted file which can be read later.
+For example, save your params in `skin/extras/filters/myfilter.json` and retrieve using the content path:
+
+```
+plugin://script.skinvariables/?info=get_params_file&amp;&amp;special://skin/extras/filters/myfilter.json
+```
+
+Example: Combine movies and tvshows from library, filter by items with the genre Action and sort by title.
+
+```
+{
+    "info": "get_filter_dir",
+    "library": "video",
+    "paths": [
+        "library://video/movies/titles.xml/",
+        "library://video/tvshows/titles.xml/"
+    ],
+    "sort_by": "title",
+    "sort_how": "",
+    "filter_key": "genre",
+    "filter_value": "Action"
+}
+```
+
 
 ## Restrictions
 
