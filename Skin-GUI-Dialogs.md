@@ -24,7 +24,7 @@ Options should be comma separated after DIALOG in RunScript command
 | colorpicker | DialogColorPicker.xml | `heading=string` `selectedcolor=string` `colorfile=string` |
 | contextmenu | DialogContextMenu.xml | `list=item00 / item01 / item02 etc.` `separator=' / '`|
 | select | DialogSelect.xml | `heading=string` `list=item00 / item01 / item02 etc.` `separator=' / '` `autoclose=integer` `preselect=integer` |
-| multiselect | DialogSelect.xml | `heading=string` `list=item00 / item01 / item02 etc.` `separator=' / '` `autoclose=integer` `preselect=integer` |
+| multiselect | DialogSelect.xml | `heading=string` `options=item00 / item01 / item02 etc.` `separator=' / '` `autoclose=integer` `preselect=integer` |
 
 
 📝 Values for timers such as time or autoclose are in milliseconds
@@ -39,7 +39,7 @@ RunScript(script.skinvariables,run_dialog=textviewer,text=special://skin/LICENSE
 
 **Executebuiltin Using Selected Value**
 
-You may wish to run a Kodi builtin on a successful selection from a dialog. To do so, use the `"executebuiltin=Builtin()"` param. The value returned by a list or confirmation dialog can be substituted by adding `{v}` for the value or `{x} for the index.
+You may wish to run a Kodi builtin on a successful selection from a dialog. To do so, use the `"executebuiltin=Builtin()"` param. The value returned by a list or confirmation dialog can be substituted by adding `{v}` for the value or `{x} for the index. Multiple selections will perform actions sequentially.
 
 :bulb: Example: Select a genre from ListItem.Genre using DialogSelect and write selected value to a window property
 
