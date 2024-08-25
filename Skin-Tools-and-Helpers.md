@@ -291,3 +291,20 @@ $INFO[Container(ID).ListItem.Property(movies.1.item.genre.0)]
 $INFO[Container(ID).ListItem.Property(movies.1.item.cast.0.name)]
 
 ```
+
+📚 Floating point values (e.g. for ratings) have additional affixes
+🔖 v2.1.16+
+
+```
+$INFO[Container(ID).ListItem.Property(ratings.imdb.rating)]
+8.399999618530273
+
+$INFO[Container(ID).ListItem.Property(ratings.imdb.rating_integer)]
+8
+
+$INFO[Container(ID).ListItem.Property(ratings.imdb.rating_rounded)]
+8.4
+
+$INFO[Container(ID).ListItem.Property(ratings.imdb.rating_percentage)]
+84%
+```
