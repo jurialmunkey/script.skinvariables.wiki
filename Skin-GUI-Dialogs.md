@@ -39,7 +39,7 @@ RunScript(script.skinvariables,run_dialog=textviewer,text=special://skin/LICENSE
 
 **Executebuiltin Using Selected Value**
 
-You may wish to run a Kodi builtin on a successful selection from a dialog. To do so, use the `"executebuiltin=Builtin()"` param. The value returned by a list or confirmation dialog can be substituted by adding `{v}` for the value or `{x} for the index. Multiple selections will perform actions sequentially.
+You may wish to run a Kodi builtin on a successful selection from a dialog. To do so, use the `"executebuiltin=Builtin()"` param. The value returned by a list or confirmation dialog can be substituted by adding `{v}` for the value or `{x} for the index.
 
 :bulb: Example: Select a genre from ListItem.Genre using DialogSelect and write selected value to a window property
 
@@ -47,6 +47,9 @@ You may wish to run a Kodi builtin on a successful selection from a dialog. To d
 ```
 RunScript(script.skinvariables,run_dialog=select,list=$INFO[ListItem.Genre],heading=Genres,"executebuiltin=SetProperty(MyGenre,{v},Home)")
 ```
+
+🔖 v2.1.16+
+Multiple selections now possible in multiselect dialog. The actions will be performed sequentially.
 
 
 **Specific Executebuiltin Actions per Choice**
