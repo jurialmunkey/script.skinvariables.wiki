@@ -173,10 +173,12 @@ plugin://script.skinvariables/?info=get_number_sum&amp;expression=0$INFO[Contain
 Encodes the string using urlquote_plus routine and optionally saves to window property.
 
 ```
-<content>plugin://script.skinvariables/?info=get_encoded_string&amp;window_prop=MyEncodedString&amp;window_id=Home&amp;&amp;Umläuts,‡†Special Characters</content>
+<content>plugin://script.skinvariables/?info=get_encoded_string&amp;unencoded_paths=true&amp;window_prop=MyEncodedString&amp;window_id=Home&amp;&amp;Umläuts,‡†Special Characters</content>
 ```
 
 📝  The params `window_prop` and `window_id` are optional.
+
+🔖 2.1.18+ Use the `unencoded_paths=true` param to avoid the strings being passed from being decoded first. Use this param if the original string is not percent encoded and is likely to contain `+` or `%` characters (e.g. a studio string such as "Apple TV+").
 
 📚 Multiple strings can be specified using double ampersand `&amp;&amp;` with each string added to its own listitem and window property:
 ```
