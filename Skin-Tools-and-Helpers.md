@@ -178,8 +178,6 @@ Encodes the string using urlquote_plus routine and optionally saves to window pr
 
 📝  The params `window_prop` and `window_id` are optional.
 
-🔖 2.1.18+ Use the `unencoded_paths=true` param to avoid the strings being passed from being decoded first. Use this param if the original string is not percent encoded and is likely to contain `+` or `%` characters (e.g. a studio string such as "Apple TV+").
-
 📚 Multiple strings can be specified using double ampersand `&amp;&amp;` with each string added to its own listitem and window property:
 ```
 $INFO[Container(ID).ListItemAbsolute(0).Label]
@@ -187,6 +185,8 @@ $INFO[Container(ID).ListItemAbsolute(1).Label]
 $INFO[Window(WINDOW_ID).Property(WINDOW_PROP.0)]
 $INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1)]
 ```
+
+🔖 2.1.18+ Use the `unencoded_paths=true` param to avoid the strings being passed from being decoded first. Use this param if the original string is not percent encoded and is likely to contain `+` or `%` characters (e.g. a studio string such as "Apple TV+").
 
 📚 Use RunPlugin if onclick is preferred
 ```
