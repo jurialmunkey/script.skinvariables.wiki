@@ -110,9 +110,11 @@ Example: Combine movies and tvshows from library, filter by items with the genre
 Some details are not currently available for performance reasons. In particular, cast members are not retrieved.
 
 
-## Path Statistics :bookmark: **v2.1.21+**  
+## Path Statistics
 
-Additionally, as of v2.1.21 it is possible to get statistics about the filtered path by applying statistics filters. These work the same as normal filters except that they have the prefix `stats_`
+:bookmark: **v2.1.21+**  
+
+Additionally, it is possible to get statistics about the filtered path by applying statistics filters. These work the same as normal filters except that they have the prefix `stats_`
 
 Example: Get the number of items in the list with genre Action
 `&amp;stats_filter_key__action=genre&amp;stats_filter_value__action=Action`
