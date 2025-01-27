@@ -119,12 +119,11 @@ Additionally, it is possible to get statistics about the filtered path by applyi
 Example: Get the number of items in the list with genre Action
 `&amp;stats_filter_key__action=genre&amp;stats_filter_value__action=Action`
 
-The filter name after the `__` is affixed to the window property name.
+The filter name after the `__` is affixed to the window property name so in the above example that would output to:
+`Window.Property(Statistics.action)`
 
-Example: The above will output to:
-`$INFO[Window.Property(Statistics.action)]`
+Further, several statistics from the same list can be chained together.
 
-Multiple statistics can be combined together
 Example: Get the stats for tvshows with genre Action and the number of tvshows without Adventure genre and number of unwatched shows:
 
 ```
