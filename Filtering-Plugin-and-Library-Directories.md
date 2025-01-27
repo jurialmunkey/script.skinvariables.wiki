@@ -109,3 +109,36 @@ Example: Combine movies and tvshows from library, filter by items with the genre
 
 Some details are not currently available for performance reasons. In particular, cast members are not retrieved.
 
+
+## Path Statistics :bookmark: **v2.1.21+**  
+
+Additionally, as of v2.1.21 it is possible to get statistics about the filtered path by applying statistics filters. These work the same as normal filters except that they have the prefix `stats_`
+
+Example: Get the number of items in the list with genre Action
+`&amp;stats_filter_key__action=genre&amp;stats_filter_value__action=Action`
+
+The filter name after the `__` is affixed to the window property name.
+
+Example: The above will output to:
+`$INFO[Window.Property(Statistics.action)]`
+
+Multiple statistics can be combined together
+Example: Get the stats for tvshows with genre Action and the number of tvshows without Adventure genre and number of unwatched shows:
+
+```
+plugin://script.skinvariables/?info=get_filter_dir&amp;library=video
+&amp;stats_filter_key__action=genre&amp;stats_filter_value__action=Action
+&amp;stats_exclude_key__noadventure=genre&amp;stats_exclude_value__noadventure=Adventure
+&amp;stats_filter_key__unwatched=watchedepisodes&amp;stats_filter_value__unwatched=0
+&amp;&amp;videodb://tvshows/titles/
+```
+
+Outputs
+```
+Window.Property(Statistics.action) <!-- Number of tvshows in list with genre action -->
+Window.Property(Statistics.noadventure) <!-- Number of tvshows in list without genre adventure -->
+Window.Property(Statistics.unwatched) <!-- Number of unwatched tvshows -->
+```
+
+The `window_prop=` and `window_id=` params can be used to specify a different property prefix to replace "Statistics" and/or a specific window ID to output the properties to.
+
