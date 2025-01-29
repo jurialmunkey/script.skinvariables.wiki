@@ -64,6 +64,12 @@ The incorrect dbtype might affect the viewtypes available and how content behave
 | `filter_key=genre&amp;filter_value=Action / Adventure` | Checking for multiple values is possible by using a `/`. For instance, this filter will include items that have Action or Adventure as a genre |
 | `exclude_key=year&amp;exclude_value=2000&amp;exclude_operator=lt` | By default the standard comparison uses the IN operator to check if the specified VALUE is IN the KEY. The operator can be changed to any [standard python operator](https://docs.python.org/3/library/operator.html). For instance, this exclusion will exclude items where the year is LESS THAN (lt) 2000.  |
 
+**Matching Empty Keys**
+There are some scenarios where it is necessary treat empty/missing keys as matching the filter (rather than failing to match) 
+e.g. playcount = 0 or empty. 
+
+Specifying `filter_empty=true` will allow items with empty/missing keys to match.
+
 
 **Additional Filters**
 
