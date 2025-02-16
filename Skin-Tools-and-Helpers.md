@@ -294,6 +294,19 @@ $INFO[Container(ID).ListItem.Property(movies.1.item.cast.0.name)]
 
 ```
 
+📚 Unique values from each subdetail item are also collected as a `/` separated list
+🔖 v2.1.24+
+
+```
+$INFO[Container(ID).ListItem.Property(director.collection)]
+$INFO[Container(ID).ListItem.Property(director.collection.count)]
+$INFO[Container(ID).ListItem.Property(movies.0.director.collection)]
+$INFO[Container(ID).ListItem.Property(movies.0.director.collection.count)]
+$INFO[Container(ID).ListItem.Property(genre.collection)]
+$INFO[Container(ID).ListItem.Property(name.collection)]
+$INFO[Container(ID).ListItem.Property(role.collection)]
+```
+
 📚 Floating point values (e.g. for ratings) have additional affixes
 🔖 v2.1.16+
 
