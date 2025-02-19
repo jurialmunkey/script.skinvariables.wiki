@@ -241,3 +241,12 @@ Example:
     [etc]
 ]
 ```
+
+## Passing external key values via RunScript
+
+At times you may also wish to specify the value of a key at the moment of running the script itself. These key value pairs can be specified when running the script itself. Any key name can be used as long as it doesn't conflict with some other script command used by skin variables.
+
+Example set key_01 to value_01 and key_02 to $INFO[System.Time]
+```
+RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/commands.json,use_rules=True,key_01=value_01,key_02=$INFO[System.Time])
+```
