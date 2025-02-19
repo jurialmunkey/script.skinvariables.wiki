@@ -61,11 +61,11 @@ Example:
     "key_02": "Window.Property(StringValue)"
 }
 "actions": [
-    "Skin.SetString({key_01},{key_02})
+    "Skin.SetString({key_01},{key_02})"
 ]
 ```
 
-Equivalent to the below:
+Equivalent to:
 ```
 Skin.SetString($INFO[Window.Property(StringName)],$INFO[Window.Property(StringValue)])
 ```
