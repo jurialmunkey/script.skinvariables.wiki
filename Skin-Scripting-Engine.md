@@ -125,6 +125,13 @@ SetProperty(Landscape_Path,$VAR[image_path],Home)
 | `!<` | Not Contains | `["{color}!<blue"]` "value in color does not contain blue" i.e. inverse of contains |
 | `!>` | Not Contained | `["{color}!>blue"]` "value in color is not contained in blue" i.e. inverse of contained |
 
+
+### Empty values
+
+Rules to compare against an empty value is as simple as leaving the other side of the operator blank  
+Example `["{color}=="]` is "the value in color is empty"  
+Example `["{color}!="]` is "the value in color is not empty"
+
 ### Skin Boolean Conditions
 
 Rules can also use skin engine booleans as conditions.  
