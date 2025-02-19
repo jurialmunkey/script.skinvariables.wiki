@@ -6,7 +6,7 @@ Skin variables has a powerful skin scripting engine for chaining conditional com
 RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/commands.json,use_rules=True)
 ```
 
-The above runs the command file `shortcuts/builtins/command.json`  
+The above runs the command file `shortcuts/builtins/commands.json`  
 Any location and filename can be used. 
 
 The `use_rules=True` param must be specified to indicate that the script will be running commands from a file.
