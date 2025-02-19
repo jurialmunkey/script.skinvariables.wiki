@@ -7,7 +7,7 @@ RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/built
 ```
 
 The above runs the command file `shortcuts/builtins/command.json`  
-Any location and filename with `.json` extension can be used. 
+Any location and filename can be used. 
 
 The `use_rules=True` param must be specified to indicate that the script will be running commands from a file.
 
