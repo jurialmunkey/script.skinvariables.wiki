@@ -1,0 +1,173 @@
+## Scripting Engine
+
+Skin variables has a powerful skin scripting engine for chaining conditional commands together. Scripting engine files are stored in json format and run via RunScript
+
+```
+RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/commands.json,use_rules=True)
+```
+
+The above runs the command file `shortcuts/builtins/command.json`  
+Any location and filename with `.json` extension can be used. 
+
+The `use_rules=True` param must be specified to indicate that the script will be running commands from a file.
+
+## Basic Command File
+
+Below is a basic example script.
+
+```
+{
+    "infolabels": {
+        "fanart_path": "ListItem.Art(fanart)",
+        "landscape_path": "ListItem.Art(landscape)"
+    },
+    "actions": [
+        "SetProperty(Fanart_Path,{fanart_path},Home)",
+        "SetProperty(Landscape_Path,{landscape_path},Home)"
+    ]
+}
+```
+
+In effect this example is equivalent to:
+```
+SetProperty(Fanart_Path,$INFO[ListItem.Art(fanart)],Home)
+SetProperty(Landscape_Path,$INFO[ListItem.Art(landscape)],Home)
+```
+
+### Infolabels
+
+This section retrieves `$INFO[info]` values and stores as a `key`  
+Any infolabel from https://kodi.wiki/view/InfoLabels can be used
+
+```
+"infolabels": {
+    "key_01": "info_01",
+    "key_02": "info_02"
+}
+```
+
+
+### Actions
+
+Actions are evaluated in order.  
+Infolabels values stored in keys can be accessed via curly brace `{key}` notation
+
+
+With this scripting you can do things normally not permitted in the skin engine.
+Example:
+```
+"infolabels": {
+    "key_01": "Window.Property(StringName)",
+    "key_02": "Window.Property(StringValue)"
+}
+"actions": [
+    "Skin.SetString({key_01},{key_02})
+]
+```
+
+Equivalent to the below:
+```
+Skin.SetString($INFO[Window.Property(StringName)],$INFO[Window.Property(StringValue)])
+```
+
+
+## Conditional Values
+
+At times you may want some values to be conditional similar to a $VAR. 
+
+Conditional values are specified in the `values` section and have a list of `rules` to be met for the corresponding `value` to be stored into the `key`. The conditions are evaluated in order until a match is found (similar to how a $VAR might operate).tion)
+
+Example:
+
+```
+{
+    "infolabels": {
+        "landscape_path": "ListItem.Art(landscape)",
+        "fallback_path": "Skin.String(Landscape.FallBack)"
+    },
+    "values": {
+        "image_path": [
+            {
+                "rules": ["{landscape_path}!="],
+                "value": "{landscape_path}"
+            },
+            {
+                "rules": ["{fallback_path}!="],
+                "value": "{fallback_path}"
+            },
+            "special://skin/extras/backgrounds/default.jpg"
+        ]
+    },
+    "actions": [
+        "SetProperty(Landscape_Path,{image_path},Home)"
+    ]
+}
+```
+
+In effect this example is equivalent to:
+```
+<variable name="image_path">
+    <value condition="!String.ISEmpty(ListItem.Art(landscape))">$INFO[ListItem.Art(landscape)]</value>
+    <value condition="!String.ISEmpty(Skin.String(Landscape.FallBack))">$INFO[Skin.String(Landscape.FallBack)]</value>
+    <value>special://skin/extras/backgrounds/default.jpg</value>
+</variable>
+
+SetProperty(Landscape_Path,$VAR[image_path],Home)
+```
+
+
+## Rules Operators
+
+| Operator | Description | Example |
+| :--- | :--- | :--- |
+| `==` | Equal | `["{color}==blue"]` "value in color equals blue" |
+| `!=` | Not Equal | `["{color}!=blue"]` "value in color does not equal blue" |
+| `<<` | Contains | `["{color}<<blue"]` "value in color contains blue" e.g. also matches if value is "deep blue" or "light blue" or "blue green" etc. |
+| `>>` | Contained | `["{color}>>blue"]` "value in color contained in blue" i.e. reverse of contains |
+| `!<` | Not Contains | `["{color}!<blue"]` "value in color does not contain blue" i.e. inverse of contains |
+| `!>` | Not Contained | `["{color}!>blue"]` "value in color is not contained in blue" i.e. inverse of contained |
+
+### Skin Boolean Conditions
+
+Rules can also use skin engine booleans as conditions.  
+Any boolean from https://kodi.wiki/view/List_of_boolean_conditions can be used
+
+Example: The value in color contains blue and the videoosd window is visible:
+```
+"rules": [
+    "{color}<<blue",
+    "Window.IsVisible(videoosd)"
+]
+```
+
+
+### AND operator
+
+Rules can be chained together as a list of AND conditions where all conditions must be met.   
+AND conditions are a comma separated list of conditions.
+
+Example: Match where value in color contains "blue" but not "deep" so matches "blue" or "light blue" or "blue green" but not "deep blue"
+```
+"rules": [
+    "{color}<<blue",
+    "{color}!<deep"
+]
+```
+
+### OR operator
+
+Rules can also specify an `OR` condition with a double pipe `||` symbol  
+Example: Match where value in color contains either blue or green
+```
+["{color}<<blue||{color}<<green"]
+```
+
+### AND plus OR operator
+
+Example: Match where value in color contains "blue" or "green" but not "deep"
+```
+"rules": [
+    "{color}<<blue||{color}<<green",
+    "{color}!<deep"
+]
+```
