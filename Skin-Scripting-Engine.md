@@ -214,3 +214,30 @@ Example:
 "encode": {"encoded_key": "{key}"},
 "escape": {"escaped_key": "{key}"}
 ```
+
+## Order of operations
+
+By default the order of operations that occur before actions are:
+
+1. infolabels
+2. regex
+3. values
+4. sums
+5. decode
+6. encode
+7. escape
+8. lower
+9. upper
+
+However, at times you may wish to specify a custom order for operations (e.g. to do regex after values etc.).
+
+A custom list of operations can be specified with the `operations` list. The list of operations is conducted after all main operations complete but before actions.
+
+Example:
+```
+"operations": [
+    {"values": {VALUES_SECTION_GOES_HERE}},
+    {"regex": {REGEX_SECTION_GOES_HERE}}
+    [etc]
+]
+```
