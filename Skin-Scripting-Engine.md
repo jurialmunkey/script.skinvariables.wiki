@@ -57,17 +57,23 @@ With this scripting you can do things normally not permitted in the skin engine.
 Example:
 ```
 "infolabels": {
-    "key_01": "Window.Property(StringName)",
-    "key_02": "Window.Property(StringValue)"
+    "string_command": "Window.Property(StringCommand)",
+    "string_name": "Window.Property(StringName)",
+    "string_value": "Window.Property(StringValue)"
 }
 "actions": [
-    "Skin.SetString({key_01},{key_02})"
+    "{string_command}({string_name},{string_value})"
 ]
 ```
 
-Equivalent to:
+If we do SetProperty(StringCommand,Skin.SetString) before running the above then it is equivalent to:
 ```
 Skin.SetString($INFO[Window.Property(StringName)],$INFO[Window.Property(StringValue)])
+```
+
+If we do SetProperty(StringCommand,SetProperty) however, then it becomes:
+```
+SetProperty($INFO[Window.Property(StringName)],$INFO[Window.Property(StringValue)])
 ```
 
 
