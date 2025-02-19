@@ -13,7 +13,7 @@ The `use_rules=True` param must be specified to indicate that the script will be
 
 ## Basic Command File
 
-Below is a basic example script (e.g. our commands.json file)
+Below is a basic example script e.g. our commands.json file
 
 ```
 {
