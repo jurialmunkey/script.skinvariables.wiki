@@ -192,12 +192,12 @@ Example: Modify the capitalization of the value stored in key and output to a di
 
 Use a regex condition to modify a value using `re.sub()`
 
-Example: Remove all numbers from value stored in key and output back to key
+Example: Substitute all numbers found in key with an "X" and output back to key
 ```
 "regex": {
     "key": {
          "regex": "[0-9]",
-         "value": "",
+         "value": "X",
          "input": "{key}"
     }
 }
