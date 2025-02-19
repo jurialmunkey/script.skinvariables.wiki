@@ -171,3 +171,46 @@ Example: Match where value in color contains "blue" or "green" but not "deep"
     "{color}!<deep"
 ]
 ```
+
+## Value manipulation
+
+### Modify capitalization
+
+Example: Modify the capitalization of the value stored in key and output to a different key
+```
+"capitalize": {"capitalized_key": "{key}"},
+"upper": {"upper_key": "{key}"},
+"lower": {"lower_key": "{key}"}
+```
+
+### Regex substitution
+
+Use a regex condition to modify a value using `re.sub()`
+
+Example: Remove all numbers from value stored in key and output back to key
+```
+"regex": {
+    "key": {
+         "regex": "[0-9]",
+         "value": "",
+         "input": "{key}"
+    }
+}
+```
+
+
+### Sum total of integers
+
+Example: Sum a list of numbers together
+```
+"sum": {"total_value": ["{key_01}", "{key_02}", "{key_03}"]}
+```
+
+###  URL Encoding and decoding and XML escaping
+
+Example: 
+```
+"decode": {"decoded_key": "{key}"},
+"encode": {"encoded_key": "{key}"},
+"escape": {"escaped_key": "{key}"}
+```
