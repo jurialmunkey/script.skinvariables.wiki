@@ -52,28 +52,20 @@ Any infolabel from https://kodi.wiki/view/InfoLabels can be used
 Actions are evaluated in order.  
 Infolabels values stored in keys can be accessed via curly brace `{key}` notation
 
-
-With this scripting you can do things normally not permitted in the skin engine.
 Example:
 ```
 "infolabels": {
-    "string_command": "Window.Property(StringCommand)",
     "string_name": "Window.Property(StringName)",
     "string_value": "Window.Property(StringValue)"
 }
 "actions": [
-    "{string_command}({string_name},{string_value})"
+    "Skin.SetString({string_name},{string_value})"
 ]
 ```
 
-If we do SetProperty(StringCommand,Skin.SetString) before running the above then it is equivalent to:
+Equivalent to:
 ```
 Skin.SetString($INFO[Window.Property(StringName)],$INFO[Window.Property(StringValue)])
-```
-
-If we do SetProperty(StringCommand,SetProperty) however, then it becomes:
-```
-SetProperty($INFO[Window.Property(StringName)],$INFO[Window.Property(StringValue)])
 ```
 
 
@@ -265,3 +257,29 @@ key_02=$INFO[System.Time]
 ```
 
 The above example is split onto separate lines for readability. Use as a single line command.
+
+## Advanced Actions
+
+More advanced actions that normally wouldn't be permitted by the skinning engine are possible.
+
+Example: Use command stored in a window property:
+```
+"infolabels": {
+    "string_command": "Window.Property(StringCommand)",
+    "string_name": "Window.Property(StringName)",
+    "string_value": "Window.Property(StringValue)"
+}
+"actions": [
+    "{string_command}({string_name},{string_value})"
+]
+```
+
+If we run SetProperty(StringCommand,Skin.SetString) before running the above then it will run as:
+```
+Skin.SetString($INFO[Window.Property(StringName)],$INFO[Window.Property(StringValue)])
+```
+
+If we run SetProperty(StringCommand,SetProperty) however, then the above will run as this instead:
+```
+SetProperty($INFO[Window.Property(StringName)],$INFO[Window.Property(StringValue)])
+```
