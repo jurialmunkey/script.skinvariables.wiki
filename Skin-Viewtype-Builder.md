@@ -37,6 +37,18 @@ Create a file **skinviewtypes.json** in folder **skin.name/shortcuts**
 }
 ```
 
+## Rules 
+
+The **rules** section of the json file defines the rules for which content type conditions allow which viewtypes and which viewtype ID should be used by default. There are separate definitions for default viewtype IDs for plugins and library.
+| Key | Meaning |
+| :--- | :--- |
+| "rule" | The visibility condition to be used |
+| "viewtypes" | Which view IDs the user can select from for this rule |
+| "library" | Which view ID is set as default for this rule |
+| "plugins" | Optional. Sets a different default view for this rule if a plugin |
+
+When the script runs it will generate the expressions based upon the rules.
+
 ## Generating Expressions
 
 ```xml
@@ -75,18 +87,6 @@ Replace the **visible** conditions for each viewtype in your skin with the corre
 
 [etc]
 ```
-
-### Rules 
-
-The **rules** section of the json file defines the rules for which content type conditions allow which viewtypes and which viewtype ID should be used by default. There are separate definitions for default viewtype IDs for plugins and library.
-| Key | Meaning |
-| :--- | :--- |
-| "rule" | The visibility condition to be used |
-| "viewtypes" | Which view IDs the user can select from for this rule |
-| "library" | Which view ID is set as default for this rule |
-| "plugins" | Optional. Sets a different default view for this rule if a plugin |
-
-When the script runs it will generate the expressions based upon the rules.
 
 ## Changing Views
 
