@@ -143,7 +143,7 @@ These expressions follow a **{prefix}_{viewtype_id}_Include** naming scheme.
 **Example usage (e.g. MyVideoNav.xml)**
 
 ```xml
-<include condition="$EXP[Exp_View_51_Include]">ViewType_51_Landscape</include>
+<include condition="$EXP[Exp_View_51_Include]">ViewType_51_Banner</include>
 <include condition="$EXP[Exp_View_52_Include]">ViewType_52_Poster</include>
 etc.
 ```
@@ -178,7 +178,28 @@ runscript(script.skinvariables,action=buildviews,pluginname=library,configure)
 runscript(script.skinvariables,action=buildviews,pluginname=plugin.video.themoviedb.helper,configure)
 ```
 
+## Custom DialogSelect.xml
 
+The following condition will be true when the viewtypes selector dialog is active. It can be used in DialogSelect.xml to define an alternative layout
+```
+!String.IsEmpty(Window(Home).Property(SkinViewtypes.DialogIsActive))
+```
 
+Preview images / icons for each viewtype can be defined in **skinviewtypes.json** and are available in **$INFO[Container(6).ListItem.Icon]**
 
+```json
+{
+    "prefix": "Exp_View",
+    "viewtypes": {
+        "50":  "List",
+        "51":  "Banner",
+        "52":  "Poster"
+    },
+    "icons": {
+        "50":   "special://skin/extras/viewtypes/list.jpg",
+        "51":   "special://skin/extras/viewtypes/banner.jpg",
+        "52":   "special://skin/extras/viewtypes/poster.jpg"
+    }
+}
+```
 
