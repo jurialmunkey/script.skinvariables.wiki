@@ -39,7 +39,7 @@ Create a file **skinviewtypes.json** in folder **skin.name/shortcuts**
 
 ## Generating Expressions
 
-```
+```xml
 <onload>RunScript(script.skinvariables,action=buildviews)</onload>
 ```
 
@@ -92,8 +92,7 @@ When the script runs it will generate the expressions based upon the rules.
 
 Allow the user to select a new viewtype ID by specifying a **contentid**
 ```xml
-<!-- Example: Set a view for the "movies" rule set -->
-<onclick>Runscript(script.skinvariables,action=buildviews,contentid=movies)</onclick>
+Runscript(script.skinvariables,action=buildviews,contentid=movies)
 ```
 
 Use a variable matching your rulesets to control which contentID is being set if the contentIDs don't directly map to **Container.Content** types.  
@@ -111,21 +110,26 @@ For instance, our example has contentIDs for "movies", "tvshows", and "other". T
 
 Use the **pluginname** parameter if you wish to allow users to specify different viewtypes per plugin.
 
-```xml
+**Set view for specific plugin and contentid**
+```
+Runscript(script.skinvariables,action=buildviews,contentid=movies,pluginname=plugin.video.themoviedb.helper)
+```
 
-<!-- Set view for specific plugin and contentid -->
-<onclick>Runscript(script.skinvariables,action=buildviews,contentid=movies,pluginname=plugin.video.themoviedb.helper)</onclick>
+**Set view for current plugin**
+```
+Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=$INFO[Container.PluginName])
+```
 
-<!-- Set view for current plugin -->
-<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=$INFO[Container.PluginName])</onclick>
+**Set view for all other plugins not set individually**
+```
+Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=plugin)
+```
 
-<!-- Set view for all other plugins not set individually -->
-<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=plugin)</onclick>
-
-<!-- Set view for library (all below variants accepted) -->
-<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=library)</onclick>
-<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=)</onclick>
-<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID])</onclick>
+**Set view for library (all below variants accepted)**
+```
+Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=library)
+Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=)
+Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID])
 ```
 
 ## Configuration Dialog
@@ -136,12 +140,26 @@ You can present the user with a configuration dialog to configure all available 
 ```
 
 Specify **contentid** and/or **pluginname** params to configure only a specific subset of views.
-```xml
-<onclick>runscript(script.skinvariables,action=buildviews,contentid=movies,configure)</onclick>
-<onclick>runscript(script.skinvariables,action=buildviews,pluginname=plugin,configure)</onclick>
-<onclick>runscript(script.skinvariables,action=buildviews,pluginname=library,configure)</onclick>
-<onclick>runscript(script.skinvariables,action=buildviews,pluginname=plugin.video.themoviedb.helper,configure)</onclick>
-[etc]
+
+
+**Configure all library and plugin views for specific contentid**
+```
+runscript(script.skinvariables,action=buildviews,contentid=movies,configure)
+```
+
+**Configure all contentIDs for generic plugins**
+```
+runscript(script.skinvariables,action=buildviews,pluginname=plugin,configure)
+```
+
+**Configure all contentIDs for library**
+```
+runscript(script.skinvariables,action=buildviews,pluginname=library,configure)
+```
+
+**Configure all contentIDs for specific pluginname**
+```
+runscript(script.skinvariables,action=buildviews,pluginname=plugin.video.themoviedb.helper,configure)
 ```
 
 
