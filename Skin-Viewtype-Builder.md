@@ -140,6 +140,8 @@ It might be desirable to include viewtypes conditionally based on the configurat
 
 These expressions follow a **{prefix}_{viewtype_id}_Include** naming scheme.
 
+**Example usage (e.g. MyVideoNav.xml)**
+
 ```xml
 <include condition="$EXP[Exp_View_51_Include]">ViewType_51_Landscape</include>
 <include condition="$EXP[Exp_View_52_Include]">ViewType_52_Poster</include>
