@@ -50,7 +50,7 @@ e.g. `<expression name="Exp_View_50">{viewtype_expression}</expression>`
 Use these expressions in place of visibility conditions for your viewtypes  
 e.g. `<visible>$EXP[Exp_View_50]</visible>` for container ID 50.
 
-In the "rules" section, you define the rules for each viewtype:
+In the "rules" section, you define the rules for which content type conditions allow which viewtypes in the library and plugins.
 | Key | Meaning |
 | :--- | :--- |
 | "rule" | The visibility condition to be used |
