@@ -34,27 +34,6 @@ SetProperty(Fanart_Path,$INFO[ListItem.Art(fanart)],Home)
 SetProperty(Landscape_Path,$INFO[ListItem.Art(landscape)],Home)
 ```
 
-## Actions
-
-Actions are evaluated in order.  
-Infolabels values stored in keys can be accessed via curly brace `{key}` notation
-
-Example:
-```
-"infolabels": {
-    "string_name": "Window.Property(StringName)",
-    "string_value": "Window.Property(StringValue)"
-}
-"actions": [
-    "Skin.SetString({string_name},{string_value})"
-]
-```
-
-Equivalent to:
-```
-Skin.SetString($INFO[Window.Property(StringName)],$INFO[Window.Property(StringValue)])
-```
-
 
 ## Infolabels
 
