@@ -177,6 +177,31 @@ Example: Match where value in color contains "blue" or "green" but not "deep"
 ]
 ```
 
+## Conditional Actions
+
+Actions can also be conditional, with multiple actions chained as values.
+
+Example
+
+```json
+"actions": [
+    {
+        "rules": ["!Container.IsUpdating"],
+        "value": [
+             "Notification(Container,Finished updating)", 
+             "SetProperty(ContainerUpdating,False)"
+        ]
+    },
+    {
+        "rules": ["Container.IsUpdating"],
+        "value": [
+             "Notification(Container,Still updating)", 
+             "SetProperty(ContainerUpdating,True)"
+        ]
+    },
+]
+```
+
 ## Value manipulation
 
 ### Modify capitalization
@@ -267,7 +292,34 @@ The above example is split onto separate lines for readability. Use as a single 
 
 ## Advanced Actions
 
-More advanced actions that normally wouldn't be permitted by the skinning engine are possible.
+### Sleep
+
+A sleep command can be used to wait between actions
+
+Example:
+```
+"actions": [
+    "Notification(SV,Sleep for 2.5 seconds)",
+    "sleep=2.5",
+    "Notification(SV,Wake Up)"
+]
+```
+
+### Route to skinvariables script
+
+Occasionally you might want to reroute back to a skinvariables script. If you use the normal RunScript approach, the command will be triggered and then the next action will run immediately. However, it might be necessary to wait for the script to complete first. In that case use `route=`
+
+Example:
+```
+"actions": [
+    "route=run_executebuiltin=special://skin/shortcuts/builtins/other_commands.json&use_rules=True",
+    "Notification(SV,Other Commands Completed)"
+]
+```
+
+### Variable Commands
+
+More advanced actions that normally wouldn't be permitted by the skinning engine are also possible such as using a variable command from a key
 
 Example: Use command stored in a window property:
 ```
