@@ -21,6 +21,16 @@ Below is a basic example script e.g. our commands.json file
         "fanart_path": "ListItem.Art(fanart)",
         "landscape_path": "ListItem.Art(landscape)"
     },
+    "regex": {},
+    "values": {},
+    "sums": {},
+    "decode": {},
+    "encode": {},
+    "escape": {},
+    "capitalize": {},
+    "lower": {},
+    "upper": {},
+    "operations": [],
     "actions": [
         "SetProperty(Fanart_Path,{fanart_path},Home)",
         "SetProperty(Landscape_Path,{landscape_path},Home)"
@@ -34,6 +44,7 @@ SetProperty(Fanart_Path,$INFO[ListItem.Art(fanart)],Home)
 SetProperty(Landscape_Path,$INFO[ListItem.Art(landscape)],Home)
 ```
 
+**NOTE:** The lines with empty sections such as "regex" and "values" etc. are optional and can be removed if empty. They are displayed above to demonstrate possible options.
 
 ## Infolabels
 
@@ -156,9 +167,7 @@ Example: Match where value in color contains "blue" or "green" but not "deep"
 ]
 ```
 
-## Value manipulation
-
-### Modify capitalization
+## Capitalize / Upper / Lower
 
 Example: Modify the capitalization of the value stored in key and output to a different key
 ```
@@ -167,9 +176,9 @@ Example: Modify the capitalization of the value stored in key and output to a di
 "lower": {"lower_key": "{key}"}
 ```
 
-### Regex substitution
+## Regex
 
-Use a regex condition to modify a value using `re.sub()`
+Use a regex condition to substitute a value using `re.sub()`
 
 Example: Substitute all numbers found in key with an "X" and output back to key
 ```
@@ -183,23 +192,33 @@ Example: Substitute all numbers found in key with an "X" and output back to key
 ```
 
 
-### Sum total of integers
+### Sums
 
 Example: Sum a list of numbers together
 ```
-"sum": {"total_value": ["{key_01}", "{key_02}", "{key_03}"]}
+"sums": {"total_value": ["{key_01}", "{key_02}", "{key_03}"]}
 ```
 
-###  URL Encoding and decoding and XML escaping
+## Decode / Encode
+
+Apply URL decoding/encoding
 
 Example: 
 ```
 "decode": {"decoded_key": "{key}"},
-"encode": {"encoded_key": "{key}"},
+"encode": {"encoded_key": "{key}"}
+```
+
+## Escape
+
+Apply XML escaping e.g. convert `&` to `&amp;`
+
+Example: 
+```
 "escape": {"escaped_key": "{key}"}
 ```
 
-## Order of operations
+## Operations
 
 By default the order of operations that occur before actions are:
 
