@@ -88,3 +88,19 @@ Generates the file **skin.name/1080i/script-skinvariables-generator-textures-inc
 </includes>
 ```
 NOTE: "{colordiffuse}" would be whatever value is in Skin.String(SelectColorDiffuse) at time of running command since we retrieve that in "getnfo".
+
+## AddNFO
+
+The set of rules operations to apply to the keys. Functions equivalent to the scripting engine without actions https://github.com/jurialmunkey/script.skinvariables/wiki/Skin-Scripting-Engine
+
+🚧 Documentation under construction
+
+
+## Global
+
+🚧 Documentation under construction
+
+
+## GenXML
+
+🚧 Documentation under construction
