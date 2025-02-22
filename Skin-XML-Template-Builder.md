@@ -63,14 +63,14 @@ Create a json generator e.g. **skin.name/shortcuts/skinvariables-generator-textu
 RunScript(script.skinvariables,action=buildtemplate,template=textures)
 ```
 
-**Arguments**
+### Arguments
 | Argument | Description |
 | :--- | :--- |
 | template=name | The **skin.name/shortcuts/skinvariables-generator-{name}.json** generator file to use |
 | force | Override the buildv and force the template to rebuild |
 | no_reload=True | Skip issuing ReloadSkin() command after building |
 
-**Keywords**
+### Keywords
 Any keyword which is not a skinvariables argument can also be passed directly to the script
 
 Example:
