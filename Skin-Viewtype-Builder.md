@@ -5,9 +5,9 @@ script.skinvariables also provides the ability to build viewtype rule expression
 
 ## Definitions
 
-Create a file called `skinviewtypes.json` in the skin's `shortcuts` folder.
+Create a file **skinviewtypes.json** in folder **skin.name/shortcuts**
 
-```xml
+```json
 {
     "prefix": "Exp_View",
     "viewtypes": {
@@ -39,18 +39,46 @@ Create a file called `skinviewtypes.json` in the skin's `shortcuts` folder.
 
 ## Generating Expressions
 
-Add `<onload>RunScript(script.skinvariables,action=buildviews)</onload>` to Home.xml
+```
+<onload>RunScript(script.skinvariables,action=buildviews)</onload>
+```
 
-This will generate a file in your skin's xml folder called `script-skinviewtypes-includes.xml`
-You should include this file in your Includes.xml
+Generates a file in **skin.name/xml** or equivalent 1080i etc. folder.
+```
+script-skinviewtypes-includes.xml
+```
 
-In the file it will generate an expression for each defined viewtype ID using the name `{prefix}_{id}`
-e.g. `<expression name="Exp_View_50">{viewtype_expression}</expression>`
+Include the file in **Includes.xml**
+```xml
+<include file="script-skinviewtypes-includes.xml" />
+```
 
-Use these expressions in place of visibility conditions for your viewtypes  
-e.g. `<visible>$EXP[Exp_View_50]</visible>` for container ID 50.
+The file will generate expressions for each defined viewtype ID in **"viewtypes": {}** with the name **{prefix}_{viewtype_id}**
+```xml
+<expression name="Exp_View_51">[Container.Content(tvshows)]</expression>
+<expression name="Exp_View_52">[Container.Content(movies)]</expression>
+```
 
-In the "rules" section, you define the rules for which content type conditions allow which viewtypes in the library and plugins.
+Replace the **visible** conditions for each viewtype in your skin with the corresponding expression. The expression from skinviewtypes will now control the visibility of each of your viewtypes.
+```xml
+<!-- List View 51 -->
+<control type="list" id="51">
+    [...]
+    <visible>$EXP[Exp_View_51]</visible>
+</control>
+
+<!-- List View 52-->
+<control type="list" id="52">
+    [...]
+    <visible>$EXP[Exp_View_52]</visible>
+</control>
+
+[etc]
+```
+
+### Rules 
+
+The **rules** section of the json file defines the rules for which content type conditions allow which viewtypes and which viewtype ID should be used by default. There are separate definitions for default viewtype IDs for plugins and library.
 | Key | Meaning |
 | :--- | :--- |
 | "rule" | The visibility condition to be used |
@@ -62,21 +90,59 @@ When the script runs it will generate the expressions based upon the rules.
 
 ## Changing Views
 
-To allow the user to choose a new ID for the `movies` rule, you would run this command
-`Runscript(script.skinvariables,action=buildviews,contentid=movies)`
+Allow the user to select a new viewtype ID by specifying a **contentid**
+```xml
+<!-- Example: Set a view for the "movies" rule set -->
+<onclick>Runscript(script.skinvariables,action=buildviews,contentid=movies)</onclick>
+```
 
-To change it for a specific plugin, you can also specify the pluginname:
-`Runscript(script.skinvariables,action=buildviews,contentid=movies,pluginname=plugin.video.themoviedb.helper)`
-You can also use `library` or `plugins` as the pluginname.
+Use a variable matching your rulesets to control which contentID is being set if the contentIDs don't directly map to **Container.Content** types.  
+For instance, our example has contentIDs for "movies", "tvshows", and "other". The first two contentIDs match **Container.Content** types but the "other" condition will need special handling via a variable like so:
+```xml
+<variable name="Viewtype_ContentID">
+    <value condition="!Container.Content(movies) + !Container.Content(tvshows)">other</value>
+    <value>$INFO[Container.Content]</value>
+</variable>
 
+<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID])</onclick>
+```
+
+### Per Plugin Views
+
+Use the **pluginname** parameter if you wish to allow users to specify different viewtypes per plugin.
+
+```xml
+
+<!-- Set view for specific plugin and contentid -->
+<onclick>Runscript(script.skinvariables,action=buildviews,contentid=movies,pluginname=plugin.video.themoviedb.helper)</onclick>
+
+<!-- Set view for current plugin -->
+<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=$INFO[Container.PluginName])</onclick>
+
+<!-- Set view for all other plugins not set individually -->
+<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=plugin)</onclick>
+
+<!-- Set view for library (all below variants accepted) -->
+<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=library)</onclick>
+<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=)</onclick>
+<onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID])</onclick>
+```
 
 ## Configuration Dialog
 
-You can present the user with a configuration dialog to configure available views with 
-`runscript(script.skinvariables,action=buildviews,configure)`
+You can present the user with a configuration dialog to configure all available contentids
+```xml
+<onclick>runscript(script.skinvariables,action=buildviews,configure)</onclick>
+```
 
-You can also use the `contentid` and `pluginname` params to configure only a specific subset (e.g. All views for "Movies" or only "library" views or only views for a specific plugin.
-
+Specify **contentid** and/or **pluginname** params to configure only a specific subset of views.
+```xml
+<onclick>runscript(script.skinvariables,action=buildviews,contentid=movies,configure)</onclick>
+<onclick>runscript(script.skinvariables,action=buildviews,pluginname=plugin,configure)</onclick>
+<onclick>runscript(script.skinvariables,action=buildviews,pluginname=library,configure)</onclick>
+<onclick>runscript(script.skinvariables,action=buildviews,pluginname=plugin.video.themoviedb.helper,configure)</onclick>
+[etc]
+```
 
 
 
