@@ -9,14 +9,14 @@ Sub folders can be used to organise your files
 
 ## Template file
 
-Create a **.xmltemplate** template file e.g. **skin.name/generator/texture_include.xmltemplate**
+Create a **.xmltemplate** template file e.g. **skin.name/generator/texture_selectbox_include.xmltemplate**
 
 The template file uses XML layout with curly brace `{key}` notation to replace parts via a generator.
 
 Example:
 ```xml
-<include name="Texture_{name}">
-    <texture diffuse="{diffuse}" colordiffuse="{colordiffuse}" border="{border}">{texture}</texture>
+<include name="Texture_SelectBox">
+    <texture colordiffuse="{colordiffuse}" border="{border}">{texture}</texture>
 </include>
 ```
 
@@ -39,7 +39,7 @@ Create a json generator e.g. **skin.name/shortcuts/skinvariables-generator-textu
     "global": {},
     "genxml": [
         {
-            "template": "generator/texture_include.xmltemplate"
+            "template": "generator/texture_selectbox_include.xmltemplate"
         }
     ]
 }
@@ -56,3 +56,34 @@ Create a json generator e.g. **skin.name/shortcuts/skinvariables-generator-textu
 | addnfo | The set of rules operations to apply to the keys. Functions equivalent to conditional values in scripting engine https://github.com/jurialmunkey/script.skinvariables/wiki/Skin-Scripting-Engine#conditional-values |
 | global | The list of globally built templates to insert into keys (Advanced Usage) |
 | genxml | The list of xmltemplate files to add to the generated file |
+
+## Generating the file
+
+```
+RunScript(script.skinvariables,action=buildtemplate,template=textures)
+```
+
+**Arguments**
+| Argument | Description |
+| :--- | :--- |
+| template=name | The **skin.name/shortcuts/skinvariables-generator-{name}.json** generator file to use |
+| force | Override the buildv and force the template to rebuild |
+| no_reload=True | Skip issuing ReloadSkin() command after building |
+
+**Keywords**
+Any keyword which is not a skinvariables argument can also be passed directly to the script
+
+Example:
+```
+RunScript(script.skinvariables,action=buildtemplate,template=textures,border=10,texture=common/selectbox_rounded.png)
+```
+
+Generates the file **skin.name/1080i/script-skinvariables-generator-textures-includes.xml**
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+<include name="Texture_SelectBox">
+    <texture colordiffuse="CURRENT_VALUE_OF[Skin.String(SelectColorDiffuse)]" border="10">common/selectbox_rounded.png</texture>
+</include>
+</includes>
+```
