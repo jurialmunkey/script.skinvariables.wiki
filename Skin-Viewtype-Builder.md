@@ -106,7 +106,7 @@ For instance, our example has contentIDs for "movies", "tvshows", and "other". T
 <onclick>Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID])</onclick>
 ```
 
-### Per Plugin Views
+## Per Plugin Views
 
 Use the **pluginname** parameter if you wish to allow users to specify different viewtypes per plugin.
 
@@ -130,6 +130,20 @@ Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_Content
 Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=library)
 Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID],pluginname=)
 Runscript(script.skinvariables,action=buildviews,contentid=$VAR[Viewtype_ContentID])
+```
+
+## Include Expressions
+
+Depending on the user configuration, some viewtypes might not be used at all.
+
+It might be desirable to include viewtypes conditionally based on the configuration to minimise the amount of additional skin code loaded. The viewtype builder generates special include expressions set to true or false for this purpose.
+
+These expressions follow a **{prefix}_{viewtype_id}_Include** naming scheme.
+
+```xml
+<include condition="$EXP[Exp_View_51_Include]">ViewType_51_Landscape</include>
+<include condition="$EXP[Exp_View_52_Include]">ViewType_52_Poster</include>
+etc.
 ```
 
 ## Configuration Dialog
