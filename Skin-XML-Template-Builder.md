@@ -83,7 +83,8 @@ Generates the file **skin.name/1080i/script-skinvariables-generator-textures-inc
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 <include name="Texture_SelectBox">
-    <texture colordiffuse="CURRENT_VALUE_OF[Skin.String(SelectColorDiffuse)]" border="10">common/selectbox_rounded.png</texture>
+    <texture colordiffuse="{colordiffuse}" border="10">common/selectbox_rounded.png</texture>
 </include>
 </includes>
 ```
+NOTE: "{colordiffuse}" would be whatever value is in Skin.String(SelectColorDiffuse) at time of running command since we retrieve that in "getnfo".
