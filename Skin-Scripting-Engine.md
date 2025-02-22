@@ -34,20 +34,7 @@ SetProperty(Fanart_Path,$INFO[ListItem.Art(fanart)],Home)
 SetProperty(Landscape_Path,$INFO[ListItem.Art(landscape)],Home)
 ```
 
-### Infolabels
-
-This section retrieves `$INFO[info]` values and stores as a `key`  
-Any infolabel from https://kodi.wiki/view/InfoLabels can be used
-
-```
-"infolabels": {
-    "key_01": "info_01",
-    "key_02": "info_02"
-}
-```
-
-
-### Actions
+## Actions
 
 Actions are evaluated in order.  
 Infolabels values stored in keys can be accessed via curly brace `{key}` notation
@@ -69,7 +56,20 @@ Skin.SetString($INFO[Window.Property(StringName)],$INFO[Window.Property(StringVa
 ```
 
 
-## Conditional Values
+## Infolabels
+
+Retrieves `$INFO[info]` values and stores as a `key`  
+Any infolabel from https://kodi.wiki/view/InfoLabels can be used
+
+```
+"infolabels": {
+    "key_01": "info_01",
+    "key_02": "info_02"
+}
+```
+
+
+## Values
 
 At times you may want some values to be conditional similar to a $VAR. 
 
@@ -177,31 +177,6 @@ Example: Match where value in color contains "blue" or "green" but not "deep"
 ]
 ```
 
-## Conditional Actions
-
-Actions can also be conditional, with multiple actions chained as values.
-
-Example
-
-```json
-"actions": [
-    {
-        "rules": ["!Container.IsUpdating"],
-        "value": [
-             "Notification(Container,Finished updating)", 
-             "SetProperty(ContainerUpdating,False)"
-        ]
-    },
-    {
-        "rules": ["Container.IsUpdating"],
-        "value": [
-             "Notification(Container,Still updating)", 
-             "SetProperty(ContainerUpdating,True)"
-        ]
-    },
-]
-```
-
 ## Value manipulation
 
 ### Modify capitalization
@@ -289,6 +264,32 @@ key_02=$INFO[System.Time]
 ```
 
 The above example is split onto separate lines for readability. Use as a single line command.
+
+## Conditional Actions
+
+Actions can also be conditional, with multiple actions chained as values.
+
+Example
+
+```json
+"actions": [
+    {
+        "rules": ["!Container.IsUpdating"],
+        "value": [
+             "Notification(Container,Finished updating)", 
+             "SetProperty(ContainerUpdating,False)"
+        ]
+    },
+    {
+        "rules": ["Container.IsUpdating"],
+        "value": [
+             "Notification(Container,Still updating)", 
+             "SetProperty(ContainerUpdating,True)"
+        ]
+    },
+]
+```
+
 
 ## Advanced Actions
 
