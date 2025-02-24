@@ -226,7 +226,16 @@ Collects dotted properties from another ListItem or Window - e.g. ListItem.Prope
 
 💡 Example: Reconstruct a cast list for entire set in DBTYPE set lookup in container 5000
 ```
-plugin://script.skinvariables/?info=get_dotted_properties&amp;source=Container(5000).ListItem&amp;string=movies.{x}.item.cast.{y}.&amp;infoproperties=name/role/thumbnail&amp;label=name&amp;thumb=thumbnail&amp;xmax=15&amp;ymax=20&amp;no_label_dupes=true&amp;reload=$INFO[Container(5000).ListItem.Label]
+plugin://script.skinvariables/?info=get_dotted_properties
+&amp;source=Container(5000).ListItem
+&amp;string=movies.{x}.item.cast.{y}.
+&amp;infoproperties=name/role/thumbnail
+&amp;label=name
+&amp;thumb=thumbnail
+&amp;xmax=15
+&amp;ymax=20
+&amp;no_label_dupes=true
+&amp;reload=$INFO[Container(5000).ListItem.Label]
 ```
 
 | Parameter | Description |
