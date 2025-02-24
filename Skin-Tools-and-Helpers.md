@@ -291,7 +291,6 @@ $INFO[Container(ID).ListItem.Property(title)]
 
 📚 Details with child attributes are referenced with a dot separator:
 ```
-$INFO[Container(ID).ListItem.Property(art.poster)]
 $INFO[Container(ID).ListItem.Property(ratings.imdb.rating)]
 $INFO[Container(ID).ListItem.Property(ratings.imdb.votes)]
 ```
