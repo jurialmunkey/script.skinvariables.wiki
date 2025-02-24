@@ -218,6 +218,33 @@ $INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1)]
 <onclick>RunPlugin("plugin://script.skinvariables/?info=get_file_exists&amp;window_prop=MyFile&amp;window_id=Home&amp;&amp;special://skin/LICENSE.txt")</onclick>
 ```
 
+## Get Dotted Properties (Container)
+
+Collects dotted properties from another ListItem or Window and constructs a list from them. Useful for reconstructing a list of Cast or Directors from a split DBTYPE details lookup.
+
+🔖 v2.1.26+
+
+💡 Example: Reconstruct a cast list for entire set in DBTYPE set lookup in container 5000
+```
+plugin://script.skinvariables/?info=get_dotted_properties&amp;source=Container(5000).ListItem&amp;string=movies.{x}.item.cast.{y}.&amp;infoproperties=name/role/thumbnail&amp;label=name&amp;thumb=thumbnail&amp;xmax=15&amp;ymax=20&amp;no_label_dupes=true&amp;reload=$INFO[Container(5000).ListItem.Label]
+```
+
+| Parameter | Description |
+| :--- | :--- |
+| source | The base item to retrieve properties from. In the above example, we retrieve properties using `$INFO[Container(5000).ListItem.Property()]` |
+| string | The formatting string for the dotted properties. X/Y values will be replaced by a range. In the above example, we retrieve properties using `$INFO[Container(5000).ListItem.Property(movies.{x}.item.cast.{y}.)]` |
+| infoproperties | A slash `/` separated list of properties to retrieve using the formatting string. In the above example, we put `$INFO[Container(5000).ListItem.Property(movies.{x}.item.cast.{y}.name)]` into `ListItem.Property(name)` (and likewise for role/thumbnail) |
+| label | The matching infoproperty will also be used as the label. In the above example, we put `ListItem.Property(name)` into `ListItem.Label` |
+| thumb | The matching infoproperty will also be used as the thumb/icon. In the above example, we put `ListItem.Property(thumbnail)` into `ListItem.Icon` |
+| fanart | The matching infoproperty will also be used as the fanart. In the above example, this is not used but would function similar to thumb. |
+| xmax | The maximum `{x}` value to use. In the above example, we retrieve "movies.[0-14].item" values |
+| ymax | The maximum `{y}` value to use. Optional. Use only if `{y}` value is used. In the above example, we retrieve "cast.[0-19].name|role|thumbnail" values |
+| no_label_dupes=true | Skip re-adding items with the same label. Optional. In the above example, we avoid re-adding cast members who appear across multiple movies in a set to avoid duplicates. |
+| reload | Used to force Kodi to refresh the container. In the above example, we trigger a reload whenever our source container label changes as that indicates a new item in the source. |
+
+
+
+
 ## Get DBTYPE Details (Container)
 
 Retrieve additional details about an item from the library via JSON RPC.  Values are stored in `Container(ID).ListItem.Property(PROPERTYNAME)`
