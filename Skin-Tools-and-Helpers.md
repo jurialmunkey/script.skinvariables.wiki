@@ -218,9 +218,9 @@ $INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1)]
 <onclick>RunPlugin("plugin://script.skinvariables/?info=get_file_exists&amp;window_prop=MyFile&amp;window_id=Home&amp;&amp;special://skin/LICENSE.txt")</onclick>
 ```
 
-## Get Dotted Properties (Container)
+## Get List of Dotted Properties from ListItem (Container)
 
-Collects dotted properties from another ListItem or Window and constructs a list from them. Useful for reconstructing a list of Cast or Directors from a split DBTYPE details lookup.
+Collects dotted properties from another ListItem or Window - e.g. ListItem.Property(cast.X.name|role) - and constructs a list of items with those properties. Useful for reconstructing a list of Cast or Directors etc. from a split DBTYPE details lookup.
 
 🔖 v2.1.26+
 
