@@ -239,7 +239,7 @@ plugin://script.skinvariables/?info=get_dotted_properties&amp;source=Container(5
 | fanart | The matching infoproperty will also be used as the fanart. In the above example, this is not used but would function similar to thumb. |
 | xmax | The maximum `{x}` value to use. In the above example, we retrieve "movies.[0-14].item" values |
 | ymax | The maximum `{y}` value to use. Optional. Use only if `{y}` value is used. In the above example, we retrieve "cast.[0-19].name|role|thumbnail" values |
-| no_label_dupes=true | Skip re-adding items with the same label. Optional. In the above example, we avoid re-adding cast members who appear across multiple movies in a set to avoid duplicates. |
+| no_label_dupes | Skip re-adding items with the same label. Optional. In the above example, we avoid re-adding cast members who appear across multiple movies in a set to avoid duplicates. |
 | reload | Used to force Kodi to refresh the container. In the above example, we trigger a reload whenever our source container label changes as that indicates a new item in the source. |
 
 
