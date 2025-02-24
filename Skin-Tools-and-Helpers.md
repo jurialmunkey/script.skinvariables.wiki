@@ -240,10 +240,10 @@ plugin://script.skinvariables/?info=get_dbitem_movie_details&amp;dbid=$INFO[Cont
 
 | DBType | Details |
 | :--- | :--- |
-| movie | `title` `plot` `genre` `director` `writer` `studio` `cast` `country` `fanart` `thumbnail` `tag` `art` `ratings` |
-| tvshow | `title` `plot` `genre` `studio` `cast` `fanart` `thumbnail` `tag` `art` `ratings` `runtime` |
+| movie | `title` `plot` `playcount` `year` `trailer` `tagline` `originaltitle` `mpaa` `runtime` `set` `setid` `premiered` `dateadded` `genre` `director` `writer` `studio` `cast` `country` `fanart` `thumbnail` `art` `ratings` `streamdetails` |
+| tvshow | `title` `plot` `playcount` `year` `lastplayed` `premiered` `file` `originaltitle` `watchedepisodes` `dateadded` `genre` `studio` `cast` `fanart` `thumbnail` `art` `ratings` |
 | season | `title` `plot` `fanart` `thumbnail` `tvshowid` `art` |
-| episode | `title` `plot` `writer` `director` `cast` `fanart` `thumbnail` `tvshowid` `art` `seasonid` `ratings` |
+| episode | `title` `plot` `playcount` `firstaired` `runtime` `productioncode` `lastplayed` `dateadded` `tvshowid` `seasonid` `writer` `director` `cast` `fanart` `thumbnail` `art` `ratings` `streamdetails` |
 | set | `title` `plot` `playcount` `fanart` `thumbnail` `art` |
 | addon | `name` `version` `summary` `description` `path` `author` `thumbnail` `disclaimer` `fanart` `dependencies` `broken` `extrainfo` `rating` `enabled` `installed` `deprecated` |
 
@@ -279,6 +279,8 @@ $INFO[Container(ID).ListItem.Property(cast.1.name)]
 $INFO[Container(ID).ListItem.Property(cast.1.role)]
 $INFO[Container(ID).ListItem.Property(cast.1.thumbnail)]
 $INFO[Container(ID).ListItem.Property(cast.count)]
+$INFO[Container(ID).ListItem.Property(streamdetails.video.0.codec)]
+$INFO[Container(ID).ListItem.Property(streamdetails.audio.0.channels)]
 ```
 
 
@@ -291,6 +293,7 @@ $INFO[Container(ID).ListItem.Property(movies.1.item.art.fanart)]
 $INFO[Container(ID).ListItem.Property(movies.1.item.ratings.imdb.rating)]
 $INFO[Container(ID).ListItem.Property(movies.1.item.genre.0)]
 $INFO[Container(ID).ListItem.Property(movies.1.item.cast.0.name)]
+$INFO[Container(ID).ListItem.Property(movies.1.item.streamdetails.video.0.codec)]
 
 ```
 
