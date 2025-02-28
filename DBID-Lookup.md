@@ -1,6 +1,10 @@
 ## Get DBID Details
 
-Retrieve additional details about an item from the library via JSON RPC.  Values are stored in `Container(ID).ListItem.Property(PROPERTYNAME)`
+Retrieve additional details about an item from the library via JSON RPC.  
+
+Most values for the item will be available in normal infolabels e.g. ListItem.Genre or ListItem.Art() etc.
+
+Additionally, values will be stored in ListItem.Property(PROPERTY) and many sub values can be referenced by index e.g. to split genres or cast etc.
 
 ```
 plugin://script.skinvariables/?info=get_dbitem_movieset_details&amp;dbid=DBID
