@@ -289,7 +289,7 @@ Sometimes you might want to have conditional actions but not have the script sto
         ]
       }
     ],
-    {these_actions_complete_even_if_above_are_true_because_above_is_in_sublist},
+    "{this_action_completes_even_if_one_of_two_above_are_true_because_above_is_in_sublist}",
     {
         "rules": ["!Container.IsUpdating"],
         "value": [
@@ -304,7 +304,7 @@ Sometimes you might want to have conditional actions but not have the script sto
              "SetProperty(ContainerUpdating,True)"
         ]
     },
-    {beyond_here_does_not_complete_as_above_are_not_in_sublist},
+    "{this_action_does_not_complete_if_one_of_two_above_are_true_because_above_not_in_sublist}",
 ]
 ```
 
