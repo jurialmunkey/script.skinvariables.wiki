@@ -277,7 +277,7 @@ Example:
              "SetProperty(ContainerUpdating,True)"
         ]
     },
-    "{beyond_here_does_not_complete_if_container_is_not_updating}",
+    "{beyond_here_does_not_complete_if_container_is_updating}",
     "Notification(Container,Is Not Updating)", 
     "SetProperty(ContainerUpdating,False)"
 ]
@@ -296,7 +296,7 @@ Sometimes you might want to have conditional actions but not have the script sto
         ]
       }
     ],
-    "{these_actions_below_will_complete_even_if_container_is_updating_due_to_sublist_above}",
+    "{these_actions_below_will_complete_even_if_container_is_updating_due_to_conditional_rules_in_sublist}",
     "Notification(Container,Is Not Updating)", 
     "SetProperty(ContainerUpdating,False)"
 ]
