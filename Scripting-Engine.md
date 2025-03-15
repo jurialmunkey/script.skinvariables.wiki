@@ -265,12 +265,31 @@ The above example is split onto separate lines for readability. Use as a single 
 
 ## Conditional Actions
 
-Actions can also be conditional, with multiple actions chained as values.
+Actions can also be conditional, with multiple actions chained as values. Conditional actions function the same as $VAR[] in that the actions will exit after the first block where the rules are true
 
 Example
 
+Sometimes you might want to have conditional actions but not have the script stop after the block. You can define a sublist of actions using `[]` square brackets to have the actions continue afterwards.
+
 ```json
 "actions": [
+    [
+      {
+        "rules": ["!Container.IsUpdating"],
+        "value": [
+             "Notification(Container,Finished updating)", 
+             "SetProperty(ContainerUpdating,False)"
+        ]
+      },
+      {
+        "rules": ["Container.IsUpdating"],
+        "value": [
+             "Notification(Container,Still updating)", 
+             "SetProperty(ContainerUpdating,True)"
+        ]
+      }
+    ],
+    {these_actions_complete_even_if_above_are_true_because_above_is_in_sublist},
     {
         "rules": ["!Container.IsUpdating"],
         "value": [
@@ -285,6 +304,7 @@ Example
              "SetProperty(ContainerUpdating,True)"
         ]
     },
+    {beyond_here_does_not_complete_as_above_are_not_in_sublist},
 ]
 ```
 
