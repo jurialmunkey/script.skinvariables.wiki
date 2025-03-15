@@ -267,46 +267,41 @@ The above example is split onto separate lines for readability. Use as a single 
 
 Actions can also be conditional, with multiple actions chained as values. Conditional actions function the same as $VAR[] in that the actions will exit after the first block where the rules are true
 
-Example
+Example:
+```json
+"actions": [
+    {
+        "rules": ["Container.IsUpdating"],
+        "value": [
+             "Notification(Container,Is Updating)", 
+             "SetProperty(ContainerUpdating,True)"
+        ]
+    },
+    "{beyond_here_does_not_complete_if_container_is_not_updating}",
+    "Notification(Container,Is Not Updating)", 
+    "SetProperty(ContainerUpdating,False)"
+]
+```
 
-Sometimes you might want to have conditional actions but not have the script stop after the block. You can define a sublist of actions using `[]` square brackets to have the actions continue afterwards.
+Sometimes you might want to have conditional actions but not have the script stop after the block. Actions can be split out into a sublist of actions using `[]` square brackets. The sublist will evaluate separately from the main list similar to a nested $VAR[].
 
 ```json
 "actions": [
     [
       {
-        "rules": ["!Container.IsUpdating"],
-        "value": [
-             "Notification(Container,Finished updating)", 
-             "SetProperty(ContainerUpdating,False)"
-        ]
-      },
-      {
         "rules": ["Container.IsUpdating"],
         "value": [
-             "Notification(Container,Still updating)", 
+             "Notification(Container,Is Updating)", 
              "SetProperty(ContainerUpdating,True)"
         ]
       }
     ],
-    "{this_action_completes_even_if_one_of_two_above_are_true_because_above_is_in_sublist}",
-    {
-        "rules": ["!Container.IsUpdating"],
-        "value": [
-             "Notification(Container,Finished updating)", 
-             "SetProperty(ContainerUpdating,False)"
-        ]
-    },
-    {
-        "rules": ["Container.IsUpdating"],
-        "value": [
-             "Notification(Container,Still updating)", 
-             "SetProperty(ContainerUpdating,True)"
-        ]
-    },
-    "{this_action_does_not_complete_if_one_of_two_above_are_true_because_above_not_in_sublist}",
+    "{these_actions_below_will_complete_even_if_container_is_updating_due_to_sublist_above}",
+    "Notification(Container,Is Not Updating)", 
+    "SetProperty(ContainerUpdating,False)"
 ]
 ```
+
 
 
 ## Advanced Actions
