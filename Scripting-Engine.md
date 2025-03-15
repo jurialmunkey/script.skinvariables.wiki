@@ -283,7 +283,7 @@ Example:
 ]
 ```
 
-Sometimes you might want to have conditional actions but not have the script stop after the block. Actions can be split out into a sublist of actions using `[]` square brackets. The sublist will evaluate separately from the main list similar to a nested $VAR[].
+Sometimes you might want to have conditional actions but not have the script stop on a true condition. For this purpose, actions can be split out into a sublist of actions using `[]` square brackets. The sublist will evaluate separately similar to a nested $VAR[] to allow the action list to continue after the sublist block.
 
 ```json
 "actions": [
