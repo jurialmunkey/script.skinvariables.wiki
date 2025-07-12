@@ -149,3 +149,38 @@ Window.Property(Statistics.unwatched) <!-- Number of unwatched tvshows -->
 
 The `window_prop=` and `window_id=` params can be used to specify a different property prefix to replace "Statistics" and/or a specific window ID to output the properties to.
 
+
+## Path Item InfoLabels and InfoProperties
+
+:bookmark: **v2.1.34+**  
+
+Additionally, it is possible to output specific infolabels of items to indexed window properties
+
+Example: Get the title of each item in the list
+```
+&amp;infolabel=title
+```
+
+The indexed position and infolabel name will form the property name e.g.  
+```
+Window.Property(Statistics.0.title)  <!-- Title of first item -->
+Window.Property(Statistics.1.title)  <!-- Title of second item -->
+Window.Property(Statistics.2.title)  <!-- Title of third item -->
+etc.
+```
+
+You can get multiple infolabels by chaining names together with a `+`  
+```
+&amp;infolabel=title+year
+```
+```
+Window.Property(Statistics.0.title)  <!-- Title of first item -->
+Window.Property(Statistics.0.year)  <!-- Year of first item -->
+etc.
+```
+
+Use the `infoproperty` param for `ListItem.Property(name)` e.g.
+```
+&amp;infoproperty=totalepisodes
+```
+
