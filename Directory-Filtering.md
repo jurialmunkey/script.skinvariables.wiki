@@ -154,7 +154,7 @@ The `window_prop=` and `window_id=` params can be used to specify a different pr
 
 :bookmark: **v2.1.34+**  
 
-Additionally, it is possible to output specific infolabels of items to indexed window properties
+Additionally, it is possible to output specific infolabels of items to indexed window properties for the first 10 items in the list
 
 Example: Get the title of each item in the list
 ```
