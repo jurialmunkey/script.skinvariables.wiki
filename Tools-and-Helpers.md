@@ -221,3 +221,42 @@ $INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1)]
 
 
 
+## Check File Size (Container)
+
+Checks the file size and saves the formatted size to a listitem property. Optionally also saves to a window property.
+
+```
+<content>plugin://script.skinvariables/?info=get_file_size&amp;window_prop=MyFileSize&amp;window_id=Home&amp;&amp;$INFO[ListItem.FileNameAndPath]</content>
+```
+
+📝  The params `window_prop` and `window_id` are optional.
+
+📚 Multiple paths can be specified using double ampersand &amp;&amp; with each file size added to its own listitem and window properties. The listitem property 'FileSize.UNIT' where UNIT can be B, KB, MB or GB and window property are filled if the path exists; otherwise they are cleared.
+
+```
+$INFO[Container(ID).ListItemAbsolute(0).Property(FileSize.GB)]
+$INFO[Container(ID).ListItemAbsolute(0).Property(FileSize.MB)]
+$INFO[Container(ID).ListItemAbsolute(0).Property(FileSize.KB)]
+$INFO[Container(ID).ListItemAbsolute(0).Property(FileSize.B)]
+$INFO[Container(ID).ListItemAbsolute(1).Property(FileSize.GB)]
+$INFO[Container(ID).ListItemAbsolute(1).Property(FileSize.MB)]
+$INFO[Container(ID).ListItemAbsolute(1).Property(FileSize.KB)]
+$INFO[Container(ID).ListItemAbsolute(1).Property(FileSize.B)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.0.GB)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.0.MB)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.0.KB)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.0.B)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1.GB)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1.MB)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1.KB)]
+$INFO[Window(WINDOW_ID).Property(WINDOW_PROP.1.B)]
+```
+
+📚 Use RunPlugin if onclick is preferred
+```
+<onclick>RunPlugin("plugin://script.skinvariables/?info=get_file_size&amp;window_prop=MyFileSize&amp;window_id=Home&amp;&amp;$INFO[ListItem.FileNameAndPath]")</onclick>
+```
+
+
+
+
