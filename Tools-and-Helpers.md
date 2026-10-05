@@ -83,6 +83,34 @@ plugin://script.skinvariables/?info=get_container_labels&amp;containers=5001+500
 📝  Optionally the container can also be filtered using [filter_value and exclude_value params](https://github.com/jurialmunkey/script.skinvariables/wiki/Filtering-Plugin-and-Library-Directories#exclusion-and-filter-parameters). Useful if you want to provide an edit control to narrow down results.
 
 
+## Get Padded Panel Splitting Items (Container)
+
+🔖 v2.2.8+
+
+Split a list on a break point and pad with blank items to the specified length for use in a panel control e.g. an episodes ratings heatmap where each new season should start on a new row/column.
+
+
+```
+plugin://script.skinvariables/?info=get_panel_labels&amp;containers=CONTAINERID&amp;infolabel=INFOLABEL&amp;length=8&amp;infoproperties=INFOLABEL;PROPERTYKEY;;INFOLABEL;PROPERTYKEY&amp;reload=$INFO[Container(ID).NumItems]
+```
+
+💡 Example: A panel 8 items wide split on seasons for all items in containers 5001 and 5002 and mapping ListItem.Rating to ListItem.Property(rating) and Episode to ListItem.Property(Episode)
+
+```
+plugin://script.skinvariables/?info=get_panel_labels&amp;containers=5001+5002&amp;infolabel=Season&amp;length=8&amp;infoproperties=Rating;Rating;;Episode;Episode&amp;reload=$INFO[Container(5001).NumItems]+$INFO[Container(5002).NumItems]
+```
+
+❗ Important: The "reload=" param is not used internally but must be supplied to trick Kodi into refreshing the container by changing the content path when the parent container changes. The value can be anything which will change when you need the container to update.
+
+| Param | Description |
+| :--- | :--- |
+| `containers=ID` | Required. The parent `Container(ID)` to retrieve the labels from. Multiple container IDs separated with `+` |
+| `infolabel=INFOLABEL` | Required. The `Container(ID).Listitem.INFOLABEL` to determine where to split rows|
+| `length=VALUE` | Optional. How long the rows are to determine padding. Will default to 7 |
+| `infoproperties=INFOLABEL;KEY;;INFOLABEL;KEY` | Optional. Retrieves the specified infolabel and maps it to ListItem.Property(KEY) |
+
+
+
 ## Set Player Subtitle/Audio Stream (Script)
 
 Sets the audio or subtitle stream for the currently playing video to `X` where X is the number of the stream.
