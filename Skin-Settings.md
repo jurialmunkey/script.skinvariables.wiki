@@ -1,6 +1,6 @@
 ## Skin Settings Window
 
-SkinVariables can build a skin settings window from a JSON definition file. The definition lists the categories, groups and settings. The skin supplies a template window that sets how each type of control looks. The script builds the window from the two, opens it, and handles focus, descriptions, value stepping and search.
+SkinVariables can build a skin settings window from a JSON definition file. The definition lists the categories, groups and settings. The skin supplies a template window that sets how each type of control looks. The script builds the window from the two, opens it, and handles focus, descriptions and search.
 
 ```
 RunScript(script.skinvariables,run_skinsettings=special://skin/shortcuts/skinsettings.json)
@@ -73,7 +73,7 @@ The definition file is a JSON object with up to four sections.
 
 | Section | Description |
 | :--- | :--- |
-| `search` | Optional. Adds a search category as the first category. Leave it out to disable search. |
+| `search` | Optional. Adds a search box. Leave it out to disable search. See Search below. |
 | `categories` | Required. The categories shown in the category list on the left. |
 | `groups` | Required. Group headings in the settings list. Each group belongs to one category. |
 | `settings` | Required. The settings controls. Each setting belongs to one group. |
@@ -148,7 +148,7 @@ All settings take the following keys. `control` decides which type of control is
 | Key | Description |
 | :--- | :--- |
 | `label` | The setting label. |
-| `control` | Required. One of `button`, `radiobutton`, `spincontrol` or `slider`. |
+| `control` | Required. `button` or `radiobutton`. |
 | `group` | Required. The key of the group the setting belongs to. |
 | `description` | Shown in the description textbox when the setting is focused. |
 | `label2` | Optional. Text shown on the right side of the control. |
@@ -210,61 +210,14 @@ A radiobutton takes the same keys as a button, plus a condition for when it is s
 | `onclick` | Same as for a button. |
 
 
-### Spincontrol and Slider
-
-Spincontrols and sliders store one value from a list in a `Skin.String()`. The script handles changing the value, so they do not take `onclick` actions.
-
-```json
-"widget_rows": {
-    "label": "Widget rows",
-    "control": "spincontrol",
-    "group": "widgets_layout",
-    "description": "Number of widget rows to show",
-    "skinstring": "WidgetRows",
-    "values": {
-        "one": {"label": "One", "value": ""},
-        "two": {"label": "Two", "value": "2"},
-        "three": {"label": "Three", "value": "3"}
-    }
-}
-```
-
-| Key | Description |
-| :--- | :--- |
-| `skinstring` | Required. The name of the `Skin.String()` that stores the value. |
-| `values` | Required. The values to choose from, keyed by name. Each value has a `label` to display and the `value` to store. Values can also take an `index` to change their order. |
-
-| Control | Left / Right | Click |
-| :--- | :--- | :--- |
-| `spincontrol` | Previous / next value. Wraps around at either end. | Next value. |
-| `slider` | Previous / next value. Stops at the first and last values. | Nothing. |
-
-The value is saved as soon as it changes.
-
-* A value of `""` resets the skin string with `Skin.Reset()` rather than setting it to an empty string.
-* If the skin string does not match any value, the first value is shown. Nothing is saved until the user changes the value.
-* The label of the current value is shown in `label2` unless the setting has its own `label2`.
-* The template control's `<onleft>` and `<onright>` are set to `noop`, so left and right change the value instead of moving focus.
-
-The current value is also set as window properties:
-
-| Property | Description |
-| :--- | :--- |
-| `Window.Property(SkinVariables.SkinSettings.KEY.Label)` | The label of the current value. |
-| `Window.Property(SkinVariables.SkinSettings.KEY.Value)` | The stored value. |
-
-Replace `KEY` with the key of the setting, e.g. `SkinVariables.SkinSettings.widget_rows.Label`
-
-📝 If the slider template is a `<control type="slider">`, the script moves the slider bar to match the current value. Kodi does not let scripts change `sliderex` or `spincontrolex` controls, so use a `button`, or a plain `slider`, for these templates and show the value in `label2`.
-
-
 ## Search
 
-Adding a `search` section to the definition adds a search category as the first category. Its settings area shows a search box followed by the settings that match.
+Add a `search` section to the definition to let users search the settings. `mode` sets where the search box goes.
 
 ```json
 "search": {
-    "label": "$LOCALIZE[137]",
+    "mode": "inline",
+    "level": "global",
     "description": "Search all skin settings",
     "hinttext": "$LOCALIZE[16017]"
 }
@@ -272,15 +225,46 @@ Adding a `search` section to the definition adds a search category as the first 
 
 | Key | Description |
 | :--- | :--- |
-| `label` | Optional. The label of the search category and search box. Defaults to `$LOCALIZE[137]` (Search). |
-| `description` | Optional. Shown when the search category or search box is focused. |
+| `mode` | Optional. `category` or `inline`. Defaults to `category`. See the table below. |
+| `level` | Optional. Only used by `inline` mode. `local` or `global`. Defaults to `local`. |
+| `label` | Optional. The label of the search box, and of the search category in `category` mode. Defaults to `$LOCALIZE[137]` (Search). |
+| `description` | Optional. Shown when the search box or search category is focused. |
 | `hinttext` | Optional. Text shown in the empty search box. |
+
+| Mode | Search box | Results |
+| :--- | :--- | :--- |
+| `category` | In a search category added as the first category. | Matching settings from all categories, shown in the search category. |
+| `inline` + `local` | At the top of the settings list in every category. | Hides the settings in the selected category that do not match. |
+| `inline` + `global` | At the top of the settings list in every category. | Replaces the selected category's settings with the matching settings from all categories. |
 
 Results update as the user types.
 
 * A setting matches when every search word appears in its label, its group label or its description. Matching ignores case and partial words count.
 * The group heading of each matching setting is shown with it.
 * A setting's own `visible` condition still applies to search results.
+
+**Inline search**
+
+* While the search box is empty, the selected category shows all its settings as normal.
+* Selecting a different category clears the search. Moving focus back to the category that is already selected keeps it.
+* The script does not set `<visible>` on an inline search box, so it shows in every category unless the template hides it.
+
+**Category search**
+
+* The search text is kept when switching to other categories and back.
+* The search box is only shown while the search category is selected.
+
+The current search is set as a window property:
+
+| Property | Description |
+| :--- | :--- |
+| `Window.Property(SkinVariables.SkinSettings.Search.Query)` | The search words in lowercase, separated by single spaces. Empty when there is no search. |
+
+💡 Example: Show the search in the header
+
+```
+$INFO[Window.Property(SkinVariables.SkinSettings.Search.Query),Search: ]
+```
 
 
 ## Template File
@@ -296,11 +280,9 @@ The skin supplies a template named `script-skinvariables-skinsettings.xml` in ea
 | `14` | Any | Template for group headings. Usually a label. |
 | `7` | Any | Template for `button` settings. |
 | `8` | Any | Template for `radiobutton` settings. |
-| `9` | Any | Template for `spincontrol` settings. |
-| `13` | Any | Template for `slider` settings. |
 | `12` | edit | Template for the search box. Only needed when search is enabled. |
 
-The template controls (ids 7 to 15) are removed from the generated window. A skin only needs templates for the control types its definition uses.
+The template controls, and any other controls with ids 7 to 15, are removed from the generated window. A skin only needs templates for the control types its definition uses.
 
 A template control can be a `<control>` with an `id` attribute, or an `<include>` that passes the id as a param. If the same id appears more than once, the first one in the file is used.
 
@@ -323,13 +305,13 @@ The script replaces the id of each copy, and sets these tags on it:
 | Tag | Set on | Value |
 | :--- | :--- | :--- |
 | `<label>` | All | The `label` of the entry. |
-| `<visible>` | Groups, settings, search box | Shown when its category is selected or it matches the search, plus its own `visible` condition. |
+| `<visible>` | Groups, settings | Combines the selected category, the search results (see Search above) and its own `visible` condition. |
+| `<visible>` | Search box | `category` search mode only. Shown while the search category is selected. |
 | `<usealttexture>` | Categories | True while the category is selected. Only togglebuttons use this. |
-| `<label2>` | Settings | The `label2` of the setting, or the current value label for spincontrols and sliders. |
+| `<label2>` | Settings | The `label2` of the setting. |
 | `<enable>` | Settings | The `enabled` condition of the setting. |
 | `<selected>` | Radiobuttons | The `selected` condition of the setting. |
 | `<onclick>` | Buttons, radiobuttons | The `onclick` actions of the setting. |
-| `<onleft>` `<onright>` | Spincontrols, sliders | `noop` |
 | `<hinttext>` | Search box | The `hinttext` of the search section. |
 
 A tag that is set by the script replaces the same tag in the template. All other tags in the template are kept.
@@ -356,16 +338,13 @@ The script sets `<usealttexture>` on the selected category. With a togglebutton 
 
 If a resolution folder has no `script-skinvariables-skinsettings.xml`, the script uses the skin's `SettingsCategory.xml` as the template. Kodi uses the same ids in that window, so most skins work without a template file.
 
-In this case spincontrols and sliders use the button template `7`, because Kodi's own spincontrol and slider templates are `spincontrolex` and `sliderex` controls which scripts cannot change.
-
 
 ## Window Properties and Control IDs
 
 | Property | Description |
 | :--- | :--- |
 | `Window.Property(SkinVariables.SkinSettings.Category)` | The key of the selected category. The search category key is `SkinVariables.Search` |
-| `Window.Property(SkinVariables.SkinSettings.KEY.Label)` | The label of the current value of spincontrol or slider setting `KEY`. |
-| `Window.Property(SkinVariables.SkinSettings.KEY.Value)` | The stored value of spincontrol or slider setting `KEY`. |
+| `Window.Property(SkinVariables.SkinSettings.Search.Query)` | The current search words. See Search above. |
 
 💡 Example: Show the selected category key in the header
 
@@ -377,7 +356,7 @@ The script assigns control ids from the position of each entry after sorting:
 
 | Item | IDs |
 | :--- | :--- |
-| Categories | `-200`, `-199`, `-198` ... When search is enabled, the search category is `-200`. |
+| Categories | `-200`, `-199`, `-198` ... With `category` search mode, the search category is `-200`. |
 | Groups | `-100000`, `-99999` ... |
 | Settings | `-200000`, `-199999` ... |
 | Search box | `-300000` |
