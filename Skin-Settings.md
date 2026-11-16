@@ -138,6 +138,7 @@ As in Kodi's own settings windows, focusing a category shows its settings. There
 | `label` | The group heading. |
 | `category` | Required. The key of the category the group belongs to. |
 | `visible` | Optional. A visibility condition for the group heading. |
+| `tags` | Optional. A list of tags. Every setting in the group gets these tags. See Tags below. |
 | `index` | Optional. Changes the position of the group within its category. See Ordering above. |
 
 ❗ Important: A group's `visible` condition only hides the group heading. Add the same `visible` condition to each of its settings to hide them too.
@@ -150,12 +151,13 @@ All settings take the following keys. `control` decides which type of control is
 | Key | Description |
 | :--- | :--- |
 | `label` | The setting label. |
-| `control` | Required. `button` or `radiobutton`. |
+| `control` | Required. `button`, `radiobutton` or `slider`. |
 | `group` | Required. The key of the group the setting belongs to. |
 | `description` | Shown in the description textbox when the setting is focused. |
 | `label2` | Optional. Text shown on the right side of the control. |
 | `visible` | Optional. A visibility condition for the setting. |
 | `enabled` | Optional. A condition for when the setting can be used. Written to the control's `<enable>` tag. |
+| `tags` | Optional. A list of tags. The setting also gets the tags of its group. See Tags below. |
 | `index` | Optional. Changes the position of the setting within its group. See Ordering above. |
 
 
@@ -212,6 +214,113 @@ A radiobutton takes the same keys as a button, plus a condition for when it is s
 | `onclick` | Same as for a button. |
 
 
+### Slider
+
+A slider moves through a list of steps. Each step has its own label, a condition for when it is the current step, and its own actions. Moving the slider to a step runs that step's actions.
+
+```json
+"home_rows": {
+    "label": "Widget rows",
+    "control": "slider",
+    "group": "home_widgets",
+    "description": "Number of widget rows shown on the home screen",
+    "steps": [
+        {
+            "label": "One",
+            "selected": "String.IsEqual(Skin.String(WidgetRows),1)",
+            "onclick": [{"action": "Skin.SetString(WidgetRows,1)"}]
+        },
+        {
+            "label": "Two",
+            "selected": "String.IsEqual(Skin.String(WidgetRows),2)",
+            "onclick": [{"action": "Skin.SetString(WidgetRows,2)"}]
+        },
+        {
+            "label": "Three",
+            "selected": "String.IsEqual(Skin.String(WidgetRows),3)",
+            "onclick": [{"action": "Skin.SetString(WidgetRows,3)"}]
+        }
+    ]
+}
+```
+
+| Key | Description |
+| :--- | :--- |
+| `steps` | Required. A list of steps. The first step is the left end of the slider and the last step is the right end. |
+
+Each step takes:
+
+| Key | Description |
+| :--- | :--- |
+| `label` | The label of the step. Plain text, a localized string id or an infolabel, as for other labels. |
+| `selected` | Optional. A condition for when this is the current step. |
+| `onclick` | Optional. A list of actions run when the slider moves to this step. Each action is an object with an `action` and an optional `condition`. |
+
+* When the window opens and each time focus moves, the slider is set to the first step whose `selected` condition is true. If no step is selected, it stays on the last step that was chosen, or the first step.
+* The script runs the actions itself, one after the other, and waits for each one to finish. Each `condition` is checked just before its action runs, so it sees the changes made by the actions before it.
+* The slider does not get `<onclick>` tags. The step actions are not written to the window.
+
+The label of the current step is set as a window property. In the slider template use `$SUBSTITUTE[steplabel]`, which is replaced with `$INFO[Window.Property(SkinVariables.SkinSettings.KEY.Label)]` where `KEY` is the setting key.
+
+💡 Example: Slider template with the label and current step
+
+The slider template uses id `16` and Kodi's plain `slider` control. A slider has no label of its own, so put it in a group with labels. The script puts the setting's id on the first `slider` in the group.
+
+```xml
+<control type="group" id="16">
+    <height>80</height>
+    <control type="label">
+        <label>$SUBSTITUTE[label]</label>
+    </control>
+    <control type="label">
+        <align>right</align>
+        <label>$SUBSTITUTE[steplabel]</label>
+    </control>
+    <control type="slider">
+        <top>60</top>
+        <height>16</height>
+    </control>
+    <description>Setting Slider</description>
+</control>
+```
+
+📝 Kodi's `sliderex` (id `13` in `SettingsCategory.xml`) cannot be read by scripts, so sliders need their own template with id `16`. Skins using the `SettingsCategory.xml` fallback must add one there.
+
+❗ Important: Only the slider gets the setting's id. Visibility, `<enable>` and the other tags the script sets go on the template control itself, which is the group in the example above. When the template is an `<include>`, the include decides which control gets the `id` param.
+
+
+## Tags
+
+Tags let users filter the settings by subject, e.g. all settings about colours across every category.
+
+```json
+"groups": {
+    "home_widgets": {
+        "label": "Widgets",
+        "category": "home",
+        "tags": ["Widgets"]
+    }
+},
+"settings": {
+    "home_widget_labels": {
+        "label": "Show widget labels",
+        "control": "radiobutton",
+        "group": "home_widgets",
+        "tags": ["Text", "$LOCALIZE[31045]"],
+        "selected": "Skin.HasSetting(WidgetLabels)",
+        "onclick": [{"action": "Skin.ToggleSetting(WidgetLabels)"}]
+    }
+}
+```
+
+* Groups and settings take a `tags` list. A setting has its own tags plus the tags of its group.
+* A tag can be plain text, a localized string id or an infolabel. Tags are matched as written, and shown by their displayed text.
+* Search words also match the displayed text of a setting's tags.
+
+To let users pick a tag, add `tags` to the `search` section. The skin places a tags button with id `17` in the template. Clicking it opens a list of tags to choose from. See Tags button under Search below.
+
+
+
 ## Search
 
 Add a `search` section to the definition to let users search the settings. `mode` sets where the search box goes and which settings it searches.
@@ -226,20 +335,25 @@ Add a `search` section to the definition to let users search the settings. `mode
 
 | Key | Description |
 | :--- | :--- |
-| `mode` | Optional. `category`, `local` or `global`. Defaults to `category`. See the table below. |
+| `mode` | Optional. `category`, `local`, `global` or `mixed`. Defaults to `category`. See the table below. |
 | `label` | Optional. The label of the search box. Defaults to `$LOCALIZE[137]` (Search). |
 | `description` | Optional. Shown when the search box is focused. |
 | `hinttext` | Optional. Text shown in the empty search box. |
+| `tags` | Optional. An object that adds a tags button. See Tags button below. |
+| `category` | Optional. `mixed` mode only. An object with the `label` and `description` of the search category. See Mixed search below. |
+| `scope` | Optional. `mixed` mode only. An object that adds a scope button. See Mixed search below. |
 
 | Mode | Search box | Results |
 | :--- | :--- | :--- |
 | `category` | The first entry in the category list. | Matching settings from all categories, shown while the search box is the selected category. |
 | `local` | At the top of the settings list in every category. | Hides the settings in the selected category that do not match. |
 | `global` | Where the skin placed the edit control with id `12` in the template. | Replaces the selected category's settings with the matching settings from all categories. |
+| `mixed` | Where the skin placed the edit control with id `12` in the template. | Shown in a search category added first in the category list. Can be switched to filter the selected category instead. |
 
 Results update as the user types.
 
-* A setting matches when every search word appears in its label, its group label or its description. Matching ignores case and partial words count.
+* A setting matches when every search word appears in its label, its group label, its description or its tags. Matching ignores case and partial words count.
+* When a tag is selected with the tags button, only settings with that tag match, and the search words then filter those.
 * The group heading of each matching setting is shown with it.
 * A setting's own `visible` condition still applies to search results.
 * The search box uses the edit template (id `12`) in every mode. Keys of the `search` section can be used in the template with `$SUBSTITUTE[]`. See Substitutions under Template File below.
@@ -259,7 +373,7 @@ Results update as the user types.
 
 * The script does not copy the edit template. It fills in the edit control with id `12` where the skin placed it, and the control keeps id `12`. Place it somewhere in the window outside the settings list, such as the header.
 * While the search box is empty, the selected category shows all its settings as normal. Once the user types, the matching settings from all categories are shown, whichever category is selected.
-* Selecting a different category clears the search.
+* Selecting a category clears the search, including moving focus back to the category that is already selected.
 
 ❗ Important: Global search needs the template to place a visible edit control with id `12`. In Kodi's `SettingsCategory.xml`, id `12` is usually a hidden template control, so global search needs a `script-skinvariables-skinsettings.xml` template.
 
@@ -270,7 +384,7 @@ Because the search box is outside the settings list, the script sets the first a
 | `Window.Property(SkinVariables.SkinSettings.TopControlID)` | The control id of the first setting that is visible and enabled. Empty when no setting can be focused. |
 | `Window.Property(SkinVariables.SkinSettings.BottomControlID)` | The control id of the last setting that is visible and enabled. Empty when no setting can be focused. |
 
-📝 These properties are only set in `global` mode. They are updated when focus moves, when a control is clicked and when the category changes. Group headings are not included.
+📝 These properties are only set in `global` and `mixed` modes. They are updated when focus moves, when a control is clicked and when the category changes. Group headings are not included.
 
 💡 Example: Move between the search box and the settings list
 
@@ -281,16 +395,78 @@ Because the search box is outside the settings list, the script sets the first a
 </control>
 ```
 
-The current search is set as a window property:
+**Mixed search**
+
+Mixed search combines a search category with a search box placed by the skin, like `global` mode.
+
+```json
+"search": {
+    "mode": "mixed",
+    "hinttext": "$LOCALIZE[16017]",
+    "category": {
+        "label": "All settings",
+        "description": "Show and search the settings of every category"
+    },
+    "scope": {
+        "label": "Search all categories",
+        "description": "Search every category or only the selected category"
+    },
+    "tags": {}
+}
+```
+
+* A search category is added as the first category, with the category id `-200` and the category key `SkinVariables.Search`. Its `label` defaults to `$LOCALIZE[137]` (Search).
+* While there is no search, the search category shows the settings of every category, and other categories show their own settings.
+* As in `global` mode, the script fills in the edit control with id `12` where the skin placed it, and sets the `TopControlID` and `BottomControlID` properties.
+* By default, typing a search or choosing a tag selects the search category, which then shows the matching settings from all categories.
+* The search category keeps the search when focus moves away and back. Selecting any other category clears the search.
+
+Add `scope` to let users switch to searching only the selected category. The skin places a radiobutton with id `18` in the template. The script sets its `<selected>` to true while the search covers every category, and clicking it switches the scope.
+
+| Scope | Search box results |
+| :--- | :--- |
+| All categories (selected) | Selects the search category and shows the matching settings from all categories. |
+| Selected category | Hides the settings in the selected category that do not match. In the search category it still searches every category. |
+
+The `scope` object takes a `label` and `description` like other entries. Its keys can be used in the template with `$SUBSTITUTE[]`.
+
+**Tags button**
+
+Add `tags` to the `search` section to add a tags button. It works in every search mode. The skin places a button with id `17` in the template. Clicking it opens a list of tags, and choosing a tag shows only the settings with that tag.
+
+```json
+"tags": {
+    "label": "Filter by tag",
+    "description": "Show only the settings with a tag"
+}
+```
+
+| Key | Description |
+| :--- | :--- |
+| `label` | Optional. The label of the button and the heading of the tag list. Defaults to `$LOCALIZE[20459]` (Tags). |
+| `description` | Optional. Shown when the button is focused. |
+
+Use `"tags": {}` to add the button with its default label.
+
+* The tags are sorted by their displayed text. While a tag is selected, the list starts with a `$LOCALIZE[231]` (None) entry that clears it.
+* The list holds the tags of all settings until the user types search words, then only the tags of the settings that are shown.
+* In `category` mode, clicking the button selects the search category first. In `mixed` mode with the selected category scope, the list only holds tags of the selected category, unless it is the search category.
+* The selected tag counts as a search, so it is cleared along with the search words, e.g. when the category changes in `local` mode.
+
+❗ Important: The template needs a control with id `17` when `tags` is set, and a control with id `18` when `scope` is set. Both stay where the skin placed them, in the same way as the `global` search box. Neither is part of Kodi's `SettingsCategory.xml`.
+
+The current search is set as window properties:
 
 | Property | Description |
 | :--- | :--- |
 | `Window.Property(SkinVariables.SkinSettings.Search.Query)` | The search words in lowercase, separated by single spaces. Empty when there is no search. |
+| `Window.Property(SkinVariables.SkinSettings.Search.Tag)` | The displayed text of the selected tag. Empty when no tag is selected. |
+| `Window.Property(SkinVariables.SkinSettings.Search.Local)` | `mixed` mode only. `true` while the scope is the selected category. Empty while it is all categories. |
 
 💡 Example: Show the search in the header
 
 ```
-$INFO[Window.Property(SkinVariables.SkinSettings.Search.Query),Search: ]
+$INFO[Window.Property(SkinVariables.SkinSettings.Search.Query),Search: ]$INFO[Window.Property(SkinVariables.SkinSettings.Search.Tag), - ]
 ```
 
 
@@ -307,9 +483,12 @@ The skin supplies a template named `script-skinvariables-skinsettings.xml` in ea
 | `14` | Any | Template for group headings. Usually a label. |
 | `7` | Any | Template for `button` settings. |
 | `8` | Any | Template for `radiobutton` settings. |
-| `12` | edit | Template for the search box. Only needed when search is enabled. In `global` search mode this is the search box itself, so place it where it should show. |
+| `12` | edit | Template for the search box. Only needed when search is enabled. In `global` and `mixed` search modes this is the search box itself, so place it where it should show. |
+| `16` | slider, or a group holding one | Template for `slider` settings. See Slider above. |
+| `17` | Any | The tags button. Only needed when the `search` section has `tags`. Place it where it should show. |
+| `18` | radiobutton | The scope button. Only needed in `mixed` mode when the `search` section has `scope`. Place it where it should show. |
 
-The template controls, and any other controls with ids 7 to 15, are removed from the generated window. The exception is id `12` in `global` search mode, which stays where the skin placed it. A skin only needs templates for the control types its definition uses.
+The template controls, and any other controls with ids 7 to 18, are removed from the generated window. The exceptions are id `12` in `global` and `mixed` search modes, id `17` when the tags button is used and id `18` when the scope button is used. These stay where the skin placed them and keep their ids. A skin only needs templates for the control types its definition uses.
 
 A template control can be a `<control>` with an `id` attribute, or an `<include>` that passes the id as a param. If the same id appears more than once, the first one in the file is used.
 
@@ -334,7 +513,7 @@ The script replaces the id of each copy, fills in any `$SUBSTITUTE[]` tags (see 
 | `<visible>` | Groups, settings | Combines the selected category, the search results (see Search above) and its own `visible` condition. |
 | `<usealttexture>` | Categories | True while the category is selected. Only togglebuttons use this. |
 | `<enable>` | Settings | The `enabled` condition of the setting. |
-| `<selected>` | Radiobuttons | The `selected` condition of the setting. |
+| `<selected>` | Radiobuttons, scope button | The `selected` condition of the setting. On the scope button, true while the search covers every category. |
 | `<onclick>` | Buttons, radiobuttons | The `onclick` actions of the setting. |
 
 A tag that is set by the script replaces the same tag in the template. All other tags in the template are kept.
@@ -363,7 +542,8 @@ A template that has its own `<label>`, `<label2>` or `<hinttext>` keeps it. Use 
 ```
 
 * Any key of the entry with a text value can be used, including keys you add yourself, e.g. `"icon": "special://skin/extras/icons/clock.png"` is used as `$SUBSTITUTE[icon]`. Keys with numbers, lists or objects as values (such as `onclick`) cannot be used.
-* `$SUBSTITUTE[label]` can always be used. It is empty when the entry has no `label`. The search box uses the search `label` and its default, `$LOCALIZE[137]`.
+* `$SUBSTITUTE[label]` can always be used. It is empty when the entry has no `label`. The search box uses the search `label` and its default, `$LOCALIZE[137]`. The `mixed` search category and the tags button use their own `label` and defaults.
+* `$SUBSTITUTE[steplabel]` can always be used on slider settings. See Slider above.
 * A localized string id in `label`, `label2`, `hinttext` or `description` is given as `$LOCALIZE[id]`, so it still shows as text when mixed with other text. All other values are given exactly as written.
 * Names can only use letters, numbers and underscores. A key such as `my.icon` or `my-icon` cannot be used.
 * Tags are only replaced in the text between tags, including in nested controls and in include params written as `<param name="x">$SUBSTITUTE[label]</param>`. Attributes, such as `<param name="x" value="..." />`, are not changed.
@@ -424,10 +604,13 @@ If a resolution folder has no `script-skinvariables-skinsettings.xml`, the scrip
 
 | Property | Description |
 | :--- | :--- |
-| `Window.Property(SkinVariables.SkinSettings.Category)` | The key of the selected category. In `category` search mode, the key of the search box is `SkinVariables.Search`. |
+| `Window.Property(SkinVariables.SkinSettings.Category)` | The key of the selected category. In `category` and `mixed` search modes, the key of the search category is `SkinVariables.Search`. |
 | `Window.Property(SkinVariables.SkinSettings.Search.Query)` | The current search words. See Search above. |
-| `Window.Property(SkinVariables.SkinSettings.TopControlID)` | `global` search mode only. The id of the first setting that can be focused. See Global search above. |
-| `Window.Property(SkinVariables.SkinSettings.BottomControlID)` | `global` search mode only. The id of the last setting that can be focused. See Global search above. |
+| `Window.Property(SkinVariables.SkinSettings.Search.Tag)` | The displayed text of the selected tag. See Tags button above. |
+| `Window.Property(SkinVariables.SkinSettings.Search.Local)` | `mixed` search mode only. `true` while the search only covers the selected category. See Mixed search above. |
+| `Window.Property(SkinVariables.SkinSettings.TopControlID)` | `global` and `mixed` search modes only. The id of the first setting that can be focused. See Global search above. |
+| `Window.Property(SkinVariables.SkinSettings.BottomControlID)` | `global` and `mixed` search modes only. The id of the last setting that can be focused. See Global search above. |
+| `Window.Property(SkinVariables.SkinSettings.KEY.Label)` | The label of the current step of the slider setting with the key `KEY`. See Slider above. |
 
 💡 Example: Show the selected category key in the header
 
@@ -439,10 +622,12 @@ The script assigns control ids from the position of each entry after sorting:
 
 | Item | IDs |
 | :--- | :--- |
-| Categories | `-200`, `-199`, `-198` ... With `category` search mode, the search box is the first category, `-200`. |
+| Categories | `-200`, `-199`, `-198` ... With `category` and `mixed` search modes, the search category is the first category, `-200`. |
 | Groups | `-100000`, `-99999` ... |
 | Settings | `-200000`, `-199999` ... |
-| Search box | `-200` in `category` mode, `-300000` in `local` mode, `12` in `global` mode. |
+| Search box | `-200` in `category` mode, `-300000` in `local` mode, `12` in `global` and `mixed` modes. |
+| Tags button | `17` |
+| Scope button | `18` |
 
 Category ids match the ids of Kodi's own settings category buttons, so actions such as `SetFocus(-200)` work as they do in Kodi's settings windows.
 
