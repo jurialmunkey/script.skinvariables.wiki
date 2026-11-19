@@ -263,6 +263,102 @@ key_02=$INFO[System.Time]
 
 The above example is split onto separate lines for readability. Use as a single line command.
 
+## Running a script from a helper
+
+🔖 v2.3.5+
+
+Several [Tools and Helpers](Tools-and-Helpers) accept a `run_script=` param. Once the helper has created its items and set any window properties, it runs the specified script file. The item values from the helper are passed to the script as keys.
+
+```
+<onclick>RunPlugin("plugin://script.skinvariables/?info=get_encoded_string&amp;window_prop=MyEncodedString&amp;window_id=Home&amp;run_script=myscript.json&amp;&amp;Umläuts,‡†Special Characters")</onclick>
+```
+
+The same param works with the helper used as a container `<content>` path. Note that the script runs again each time the container refreshes.
+
+**Supported helpers**
+
+| Helper | Item values |
+| :--- | :--- |
+| `get_split_string` | `{label}` |
+| `get_encoded_string` | `{label}` |
+| `get_number_sum` | `{label}` |
+| `get_refresh_counter` | `{label}` |
+| `get_file_exists` | `{label}` is the path. `{property_fileexists}` is the path if the file exists, otherwise empty |
+| `get_file_size` | `{label}` is the path. `{property_filesize_b}` `{property_filesize_kb}` `{property_filesize_mb}` `{property_filesize_gb}` |
+| `get_argb_colors` | `{label}` is the colour hex. `{property_alpha_hex}` `{property_alpha_int}` `{property_alpha_pct}` and the same for `red` `green` `blue` |
+| `get_jsonrpc` | `{label}` is the method. Each returned value as `{property_KEY}` |
+| `get_selected_item` | `{label}` plus each of the requested `infolabels=` and `artwork=` |
+
+### Script file location
+
+| Value | Resolves to |
+| :--- | :--- |
+| `run_script=myscript.json` | `special://skin/shortcuts/myscript.json` |
+| `run_script=/myscripts/myscript.json` | `special://skin/shortcuts/myscripts/myscript.json` |
+| `run_script=special://profile/myscript.json` | `special://profile/myscript.json` |
+
+Other path types such as `C:\`, `smb://` or `nfs://` are not accepted.
+
+### Key names
+
+Item values are named after the ListItem infolabel they correspond to. Key names are lowercase and dots `.` are replaced with underscores `_`.
+
+| Infolabel | Key |
+| :--- | :--- |
+| `ListItem.Label` | `{label}` |
+| `ListItem.Title` | `{title}` |
+| `ListItem.Property(name)` | `{property_name}` |
+| `ListItem.Property(FileSize.MB)` | `{property_filesize_mb}` |
+| `ListItem.Art(poster)` | `{art_poster}` |
+| `ListItem.Art(tvshow.poster)` | `{art_tvshow_poster}` |
+
+### Multiple items
+
+The first item's values use the standard key names above. Every item is also passed individually with a `listitem_X_` prefix, where `X` is the item's position starting from `0` (the same numbering as the `WINDOW_PROP.X` window properties). The `{count}` key holds the number of items.
+
+```
+plugin://script.skinvariables/?info=get_split_string&amp;values=Action|Comedy&amp;run_script=myscript.json
+```
+
+| Key | Value |
+| :--- | :--- |
+| `{label}` | `Action` |
+| `{listitem_0_label}` | `Action` |
+| `{listitem_1_label}` | `Comedy` |
+| `{count}` | `2` |
+
+### Helper params
+
+The params passed to the helper are also available to the script with a `param_` prefix, e.g. `{param_window_prop}` or `{param_info}`. Paths passed after double ampersands `&amp;&amp;` are numbered from `0`, e.g. `{param_paths_0}`.
+
+### Example
+
+Run `get_selected_item` and use the item values in `special://skin/shortcuts/selected.json`
+
+```
+<onclick>RunPlugin(plugin://script.skinvariables/?info=get_selected_item&amp;container=50&amp;infolabels=Title/Property(dbtype)&amp;artwork=poster/tvshow.poster&amp;run_script=selected.json)</onclick>
+```
+
+```json
+{
+    "actions": [
+        [
+            {
+                "rules": ["{property_dbtype}==episode"],
+                "value": "SetProperty(SelectedPoster,{art_tvshow_poster},Home)"
+            },
+            {
+                "rules": [],
+                "value": "SetProperty(SelectedPoster,{art_poster},Home)"
+            }
+        ],
+        "SetProperty(SelectedTitle,{title},Home)"
+    ]
+}
+```
+
+The poster rules are in a sublist so that the title is still set after a rule matches. See [Conditional Actions](#conditional-actions).
+
 ## Conditional Actions
 
 Actions can also be conditional, with multiple actions chained as values. Conditional actions function the same as $VAR[] in that the actions will exit after the first block where the rules are true

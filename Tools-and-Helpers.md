@@ -50,6 +50,8 @@ plugin://script.skinvariables/?info=get_split_string&amp;infolabel=ListItem.Genr
 
 📝  Use optional params `window_prop=` and `window_id=` to set output to `Window(WINDOW_ID).Property(WINDOW_PROP.X)`
 
+📝  Use optional param `run_script=` to run a [Scripting Engine](Scripting-Engine#running-a-script-from-a-helper) script with the item values when complete.
+
 ## Get List of Container ListItem Infolabels (Container)
 
 Gets all unique values for the specified container IDs as a List of ListItems. Multiple container IDs can be specified by separating with a `+`
@@ -248,6 +250,8 @@ plugin://script.skinvariables/?info=get_jsonrpc&amp;method=Settings.GetSettingVa
 <onclick>RunPlugin(plugin://script.skinvariables/?info=get_jsonrpc&amp;method=Settings.GetSettingValue&amp;setting=myvideos.selectaction&amp;window_prop=KodiSetting.DefaultSelectAction&amp;window_id=Home)</onclick>
 ```
 
+📝  Use optional param `run_script=` to run a [Scripting Engine](Scripting-Engine#running-a-script-from-a-helper) script with the item values when complete.
+
 ## Set Edit Control (Script)
 
 Inputs the TEXT into the edit control at EDITID and then returns focus to RETURNID after the specified wait. The setfocus params are optional and can be removed if you want focus to stay on the edit control.
@@ -287,6 +291,8 @@ plugin://script.skinvariables/?info=get_number_sum&amp;expression=0$INFO[Contain
 
 📝  Use optional params `window_prop=` and `window_id=` to set output to window property.
 
+📝  Use optional param `run_script=` to run a [Scripting Engine](Scripting-Engine#running-a-script-from-a-helper) script with the item values when complete.
+
 
 ## Get Encoded String (Container)
 
@@ -297,6 +303,8 @@ Encodes the string using urlquote_plus routine and optionally saves to window pr
 ```
 
 📝  The params `window_prop` and `window_id` are optional.
+
+📝  Use optional param `run_script=` to run a [Scripting Engine](Scripting-Engine#running-a-script-from-a-helper) script with the item values when complete.
 
 📚 Multiple strings can be specified using double ampersand `&amp;&amp;` with each string added to its own listitem and window property:
 ```
@@ -324,6 +332,8 @@ Checks if file exists and optionally saves path to window property if it does.
 
 📝  The params `window_prop` and `window_id` are optional.
 
+📝  Use optional param `run_script=` to run a [Scripting Engine](Scripting-Engine#running-a-script-from-a-helper) script with the item values when complete.
+
 📚 Multiple paths can be specified using double ampersand `&amp;&amp;` with each path added to its own listitem and property. The listitem folderpath and window property are filled if the path exists; otherwise they are cleared.
 
 ```
@@ -350,6 +360,8 @@ Checks the file size and saves the formatted size to a listitem property. Option
 ```
 
 📝  The params `window_prop` and `window_id` are optional.
+
+📝  Use optional param `run_script=` to run a [Scripting Engine](Scripting-Engine#running-a-script-from-a-helper) script with the item values when complete.
 
 📚 Multiple paths can be specified using double ampersand &amp;&amp; with each file size added to its own listitem and window properties. The listitem property 'FileSize.UNIT' where UNIT can be B, KB, MB or GB and window property are filled if the path exists; otherwise they are cleared.
 
