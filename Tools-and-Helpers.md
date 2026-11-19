@@ -110,6 +110,98 @@ plugin://script.skinvariables/?info=get_panel_labels&amp;containers=5001+5002&am
 | `infoproperties=INFOLABEL;KEY;;INFOLABEL;KEY` | Optional. Retrieves the specified infolabel and maps it to ListItem.Property(KEY) |
 
 
+## Get Quick Stats (Container)
+
+🔖 v2.2.9+
+
+Groups the items of the specified containers by the value of an infolabel and returns one ListItem per group with the number of items and the percentage of the total. Multiple container IDs can be specified by separating with a `+`
+
+Multi-value labels separated by ` / ` (e.g. Genre) are split so that an item is counted once in each of its groups. Numeric labels (e.g. Year) can be grouped into ranges with the `divisor` param.
+
+```
+plugin://script.skinvariables/?info=get_quick_stats&amp;containers=CONTAINERID&amp;infolabel=INFOLABEL&amp;reload=$INFO[Container(ID).NumItems]
+```
+
+💡 Example: The top 5 genres for all items in containers 5001 and 5002
+
+```
+plugin://script.skinvariables/?info=get_quick_stats&amp;containers=5001+5002&amp;infolabel=Genre&amp;limit=5&amp;reload=$INFO[Container(5001).NumItems]+$INFO[Container(5002).NumItems]
+```
+
+💡 Example: Items in container 5001 grouped by decade
+
+```
+plugin://script.skinvariables/?info=get_quick_stats&amp;containers=5001&amp;infolabel=Year&amp;divisor=10&amp;reload=$INFO[Container(5001).NumItems]
+```
+
+❗ Important: The "reload=" param is not used internally but must be supplied to trick Kodi into refreshing the container by changing the content path when the parent container changes. The value can be anything which will change when you need the container to update.
+
+| Param | Description |
+| :--- | :--- |
+| `containers=ID` | Required. The parent `Container(ID)` to retrieve the labels from. Multiple container IDs separated with `+` |
+| `infolabel=INFOLABEL` | Required. The `Container(ID).Listitem.INFOLABEL` to group items by |
+| `divisor=VALUE` | Optional. Groups numeric labels into ranges of this size, e.g. `divisor=10` groups years into decades. The group label is the start of the range (e.g. `1990` for 1990 to 1999). Labels that are not whole numbers are treated as unknown |
+| `limit=VALUE` | Optional. Only return the VALUE groups with the most items, ordered from most to fewest. Without a limit, groups are ordered by label |
+| `remove_unknown=false` | Optional. Include a group for items with an empty label. Empty labels are removed by default |
+
+| ListItem | Description |
+| :--- | :--- |
+| `ListItem.Label` | The group value (or the start of the range when using `divisor`) |
+| `ListItem.Label2` | The percentage of the total formatted as `X%` |
+| `ListItem.Year` | The number of items in the group. Useful for sorting the container by count |
+| `ListItem.Property(count)` | The number of items in the group |
+| `ListItem.Property(total)` | The number of unique items across all returned groups |
+| `ListItem.Property(percent)` | The group count as a percentage of the total, rounded down. Groups can add up to more than 100 when items belong to several groups |
+| `ListItem.Property(range_start)` | 🔖 v2.3.4+ Only with `divisor`. The first value in the range, e.g. `1990` |
+| `ListItem.Property(range_end)` | 🔖 v2.3.4+ Only with `divisor`. The last value in the range, e.g. `1999` |
+
+
+## Get Stacked Bar Stats (Container)
+
+🔖 v2.2.9+
+
+Groups items the same way as [Get Quick Stats](#get-quick-stats-container) but returns exactly 100 ListItems (or none when the total is 0) so that the groups can be drawn as a single stacked bar. Each group is repeated once per percent of the bar that it fills, so a group with 25% of the items is returned as 25 consecutive ListItems. Use a list with 100 items fitting the width of the bar so that each ListItem draws 1% of it.
+
+Items in more than one group are shared out so that the groups still fill exactly 100 ListItems.
+
+```
+plugin://script.skinvariables/?info=get_stacked_bar_stats&amp;containers=CONTAINERID&amp;infolabel=INFOLABEL&amp;reload=$INFO[Container(ID).NumItems]
+```
+
+💡 Example: A bar of the top 5 genres for container 5001 with the remaining genres combined into an "other" segment
+
+```
+plugin://script.skinvariables/?info=get_stacked_bar_stats&amp;containers=5001&amp;infolabel=Genre&amp;limit=5&amp;reload=$INFO[Container(5001).NumItems]
+```
+
+💡 Example: A bar of decades for container 5001, ordered by decade and weighted by playcount
+
+```
+plugin://script.skinvariables/?info=get_stacked_bar_stats&amp;containers=5001&amp;infolabel=Year&amp;divisor=10&amp;sort_by=Year&amp;infovalue=PlayCount&amp;reload=$INFO[Container(5001).NumItems]
+```
+
+❗ Important: The "reload=" param is not used internally but must be supplied to trick Kodi into refreshing the container by changing the content path when the parent container changes. The value can be anything which will change when you need the container to update.
+
+All the params of [Get Quick Stats](#get-quick-stats-container) can be used with the following additional params
+
+| Param | Description |
+| :--- | :--- |
+| `infovalue=INFOLABEL` | Optional. Weights each item by the numeric value of `Container(ID).Listitem.INFOLABEL` instead of counting it as 1 (e.g. `PlayCount`). Values that are empty, not numeric, or negative count as 0 |
+| `min=VALUE` | Optional. Removes groups with less than VALUE percent of the total |
+| `other=false` | Optional. Do not combine the groups removed by `limit` and `min` into a group labelled `other`. By default they are combined so that the bar still represents every item |
+| `sort_by=INFOLABEL` | Optional. Orders the groups by the value of `Container(ID).Listitem.INFOLABEL` of the first item in each group. Values are compared as text. By default groups are ordered from largest to smallest |
+
+Each ListItem has the same labels and properties as [Get Quick Stats](#get-quick-stats-container) for its group, with `count` and `total` summing the `infovalue` weights when that param is used. The following properties are also added
+
+| ListItem | Description |
+| :--- | :--- |
+| `ListItem.Property(rank)` | The rank of the group by size, where 1 is the largest |
+| `ListItem.Property(sort_by)` | The `sort_by` value of the group |
+| `ListItem.Property(segment_start)` | Only set on the first ListItem of a group. The position of the group in the bar, starting from 1 |
+| `ListItem.Property(segment_center)` | Only set on the middle ListItem of a group. The position of the group in the bar. Useful for placing a single label in the middle of each segment |
+| `ListItem.Property(segment_end)` | Only set on the last ListItem of a group. The position of the group in the bar |
+
+
 
 ## Set Player Subtitle/Audio Stream (Script)
 
