@@ -33,6 +33,10 @@ Each time the script runs it:
 
 The window is rebuilt every time it is opened, so changes to the definition or template show the next time the settings are opened.
 
+**Skin reloads**
+
+The window stays open when the skin reloads, e.g. after a setting with a `ReloadSkin()` action. The script then shows the view from the last click again: the selected category, the search, the selected group and focus on the clicked control. In `dialog` group mode it also opens the dialog again, with focus on the setting that last had focus. See Group Modes below.
+
 
 ## Definition File
 
@@ -75,7 +79,7 @@ The definition file is a JSON object with up to four sections.
 | :--- | :--- |
 | `search` | Optional. Adds a search box. Leave it out to disable search. See Search below. |
 | `categories` | Required. The categories shown in the category list on the left. |
-| `groups` | Required. Group headings in the settings list. Each group belongs to one category. |
+| `groups` | Required. Group headings in the settings list, or the items of the group list in group list modes. Each group belongs to one category. See Group Modes below. |
 | `settings` | Required. The settings controls. Each setting belongs to one group. |
 
 Entries in each section are objects keyed by a unique name. The key is used to link groups to categories and settings to groups.
@@ -139,9 +143,13 @@ As in Kodi's own settings windows, focusing a category shows its settings. There
 | `category` | Required. The key of the category the group belongs to. |
 | `visible` | Optional. A visibility condition for the group heading. |
 | `tags` | Optional. A list of tags. Every setting in the group gets these tags. See Tags below. |
+| `icon` | Optional. Group list modes only. The icon of the group's item in the group list. See Group Modes below. |
+| `direct` | Optional. `dialog` group mode only. Set to `true` to let the group act as its setting while that setting is the only one in view. See Direct groups below. |
 | `index` | Optional. Changes the position of the group within its category. See Ordering above. |
 
-❗ Important: A group's `visible` condition only hides the group heading. Add the same `visible` condition to each of its settings to hide them too.
+The group heading is also hidden while none of its settings are visible, e.g. when a search hides them all.
+
+❗ Important: A group's `visible` condition only hides the group heading, or its item in the group list. Add the same `visible` condition to each of its settings to hide them too.
 
 
 ## Settings
@@ -151,7 +159,7 @@ All settings take the following keys. `control` decides which type of control is
 | Key | Description |
 | :--- | :--- |
 | `label` | The setting label. |
-| `control` | Required. `button`, `radiobutton` or `slider`. |
+| `control` | Required. `button` or `radiobutton`. |
 | `group` | Required. The key of the group the setting belongs to. |
 | `description` | Shown in the description textbox when the setting is focused. |
 | `label2` | Optional. Text shown on the right side of the control. |
@@ -214,81 +222,6 @@ A radiobutton takes the same keys as a button, plus a condition for when it is s
 | `onclick` | Same as for a button. |
 
 
-### Slider
-
-A slider moves through a list of steps. Each step has its own label, a condition for when it is the current step, and its own actions. Moving the slider to a step runs that step's actions.
-
-```json
-"home_rows": {
-    "label": "Widget rows",
-    "control": "slider",
-    "group": "home_widgets",
-    "description": "Number of widget rows shown on the home screen",
-    "steps": [
-        {
-            "label": "One",
-            "selected": "String.IsEqual(Skin.String(WidgetRows),1)",
-            "onclick": [{"action": "Skin.SetString(WidgetRows,1)"}]
-        },
-        {
-            "label": "Two",
-            "selected": "String.IsEqual(Skin.String(WidgetRows),2)",
-            "onclick": [{"action": "Skin.SetString(WidgetRows,2)"}]
-        },
-        {
-            "label": "Three",
-            "selected": "String.IsEqual(Skin.String(WidgetRows),3)",
-            "onclick": [{"action": "Skin.SetString(WidgetRows,3)"}]
-        }
-    ]
-}
-```
-
-| Key | Description |
-| :--- | :--- |
-| `steps` | Required. A list of steps. The first step is the left end of the slider and the last step is the right end. |
-
-Each step takes:
-
-| Key | Description |
-| :--- | :--- |
-| `label` | The label of the step. Plain text, a localized string id or an infolabel, as for other labels. |
-| `selected` | Optional. A condition for when this is the current step. |
-| `onclick` | Optional. A list of actions run when the slider moves to this step. Each action is an object with an `action` and an optional `condition`. |
-
-* When the window opens and each time focus moves, the slider is set to the first step whose `selected` condition is true. If no step is selected, it stays on the last step that was chosen, or the first step.
-* The script runs the actions itself, one after the other, and waits for each one to finish. Each `condition` is checked just before its action runs, so it sees the changes made by the actions before it.
-* The slider does not get `<onclick>` tags. The step actions are not written to the window.
-
-The label of the current step is set as a window property. In the slider template use `$SUBSTITUTE[steplabel]`, which is replaced with `$INFO[Window.Property(SkinVariables.SkinSettings.KEY.Label)]` where `KEY` is the setting key.
-
-💡 Example: Slider template with the label and current step
-
-The slider template uses id `16` and Kodi's plain `slider` control. A slider has no label of its own, so put it in a group with labels. The script puts the setting's id on the first `slider` in the group.
-
-```xml
-<control type="group" id="16">
-    <height>80</height>
-    <control type="label">
-        <label>$SUBSTITUTE[label]</label>
-    </control>
-    <control type="label">
-        <align>right</align>
-        <label>$SUBSTITUTE[steplabel]</label>
-    </control>
-    <control type="slider">
-        <top>60</top>
-        <height>16</height>
-    </control>
-    <description>Setting Slider</description>
-</control>
-```
-
-📝 Kodi's `sliderex` (id `13` in `SettingsCategory.xml`) cannot be read by scripts, so sliders need their own template with id `16`. Skins using the `SettingsCategory.xml` fallback must add one there.
-
-❗ Important: Only the slider gets the setting's id. Visibility, `<enable>` and the other tags the script sets go on the template control itself, which is the group in the example above. When the template is an `<include>`, the include decides which control gets the `id` param.
-
-
 ## Tags
 
 Tags let users filter the settings by subject, e.g. all settings about colours across every category.
@@ -340,7 +273,7 @@ Add a `search` section to the definition to let users search the settings. `mode
 | `description` | Optional. Shown when the search box is focused. |
 | `hinttext` | Optional. Text shown in the empty search box. |
 | `tags` | Optional. An object that adds a tags button. See Tags button below. |
-| `category` | Optional. `mixed` mode only. An object with the `label` and `description` of the search category. See Mixed search below. |
+| `category` | Optional. `mixed` mode only. An object with the `label`, `description` and `autohide` of the search category. See Mixed search below. |
 | `scope` | Optional. `mixed` mode only. An object that adds a scope button. See Mixed search below. |
 
 | Mode | Search box | Results |
@@ -421,6 +354,12 @@ Mixed search combines a search category with a search box placed by the skin, li
 * By default, typing a search or choosing a tag selects the search category, which then shows the matching settings from all categories.
 * The search category keeps the search when focus moves away and back. Selecting any other category clears the search.
 
+Add `"autohide": true` to the `category` object to hide the search category until it is needed.
+
+* The search category is hidden until a search or tag is active. It stays shown while it is the selected category.
+* Selecting another category stores the search and keeps the search category shown. Selecting the search category again restores the stored search, unless a new search selected it.
+* The stored search words and tag are set as `Window.Property(SkinVariables.SkinSettings.Search.StoredQuery)` and `Window.Property(SkinVariables.SkinSettings.Search.StoredTag)`.
+
 Add `scope` to let users switch to searching only the selected category. The skin places a radiobutton with id `18` in the template. The script sets its `<selected>` to true while the search covers every category, and clicking it switches the scope.
 
 | Scope | Search box results |
@@ -470,6 +409,137 @@ $INFO[Window.Property(SkinVariables.SkinSettings.Search.Query),Search: ]$INFO[Wi
 ```
 
 
+## Group Modes
+
+By default, groups are shown as headings in the settings list, above their settings. Add a `groups` param to list the groups in a list of their own instead.
+
+```
+RunScript(script.skinvariables,run_skinsettings=special://skin/shortcuts/skinsettings.json,groups=list)
+```
+
+| Param | Description |
+| :--- | :--- |
+| `groups=list` | The groups are listed in a group list in the window. Only the settings of the selected group are shown in the settings list. |
+| `groups=dialog` | The groups are listed in a group list in the window. Clicking a group opens its settings in a separate dialog. |
+
+**Group list**
+
+Both modes add the groups to a list with id `21` that the skin places in the window template.
+
+* The list holds the groups with settings in the current view, in the order of the settings list. A group is left out while its `visible` condition is false or while none of its settings are visible, e.g. when a search hides them all.
+* As with categories, moving to a group in the list selects it. There is no need to click.
+* The list is only filled again when the groups in view or their settings in view change. The selected group stays selected while it is in view. Otherwise the first group is selected.
+* Group headings are not added to the settings list, so the group template (id `14`) is not used.
+
+Each item in the group list has:
+
+| Infolabel | Description |
+| :--- | :--- |
+| `ListItem.Label` | The `label` of the group. |
+| `ListItem.Label2` | The labels of the group's settings in view, separated by ` / `. |
+| `ListItem.Icon` | The `icon` of the group. |
+| `ListItem.Property(Key)` | The key of the group. |
+| `ListItem.Property(Category)` | The key of the group's category. |
+| `ListItem.Property(CategoryLabel)` | The displayed label of the group's category. |
+| `ListItem.Property(Description)` | The displayed `description` of the group. |
+
+The key of the selected group is set as `Window.Property(SkinVariables.SkinSettings.Group)`.
+
+**List mode**
+
+With `groups=list`, the window template needs the group list with id `21` as well as the usual controls. Selecting a group shows its settings in the settings list, and clicking a group moves focus to the settings list.
+
+**Dialog mode**
+
+With `groups=dialog`, the settings are shown in a separate dialog rather than the window. Clicking a group opens the dialog with the settings of that group. Back closes the dialog and returns focus to the group list, which is then updated for any changes made in the dialog.
+
+The skin supplies two templates in each resolution folder:
+
+| Template | Control ids |
+| :--- | :--- |
+| `script-skinvariables-skinsettings.xml` | The window: the category list (`3`), the category template (`10`), the group list (`21`) and the description textbox (`6`), plus the search controls (`12`, `17`, `18`) that the search uses. |
+| `script-skinvariables-skinsettings-dialog.xml` | The dialog: the settings list (`5`), the description textbox (`6`) and the setting templates (`7`, `8`). |
+
+* Both templates are required. Dialog mode does not use `SettingsCategory.xml`, and the script stops with an error naming the missing file when either template is missing.
+* The dialog is written to `script-skinvariables-skinsettings-dialog-generated.xml` next to the window. Use that name in conditions such as `Window.IsVisible(script-skinvariables-skinsettings-dialog-generated.xml)`.
+* The search box stays in the window and filters the groups in the group list. The dialog only shows the group's settings that match.
+* `local` search mode cannot be used, because its search box goes at the top of the settings list, which is not in the window. Use `category`, `global` or `mixed` search.
+
+When the dialog opens, it is given a copy of the window's properties, so the dialog XML reads them with `Window.Property()` as the window does:
+
+| Property | Description |
+| :--- | :--- |
+| `Window.Property(SkinVariables.SkinSettings.Category)` | The key of the selected category. |
+| `Window.Property(SkinVariables.SkinSettings.Category.Label)` | The displayed label of the selected category. |
+| `Window.Property(SkinVariables.SkinSettings.Group)` | The key of the opened group. |
+| `Window.Property(SkinVariables.SkinSettings.Group.Label)` | The displayed label of the opened group. |
+| `Window.Property(SkinVariables.SkinSettings.Group.Description)` | The displayed description of the opened group. |
+| `Window.Property(SkinVariables.SkinSettings.Group.Icon)` | The icon of the opened group. |
+| `Window.Property(SkinVariables.SkinSettings.Search.Query)` | The search words. See Search above. |
+| `Window.Property(SkinVariables.SkinSettings.Search.Tag)` | The displayed text of the selected tag. |
+| `Window.Property(SkinVariables.SkinSettings.Search.Local)` | `mixed` search mode only. The search scope. |
+
+💡 Example: Dialog template
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<window type="dialog">
+    <defaultcontrol>5</defaultcontrol>
+    <controls>
+        <control type="label">
+            <label>$INFO[Window.Property(SkinVariables.SkinSettings.Group.Label)]</label>
+        </control>
+        <control type="grouplist" id="5" />
+        <control type="textbox" id="6" />
+        <control type="button" id="7">
+            <description>Setting Button</description>
+        </control>
+        <control type="radiobutton" id="8">
+            <description>Setting Radiobutton</description>
+        </control>
+    </controls>
+</window>
+```
+
+The skin decides how the dialog looks, e.g. as a popup over the group list or as a full page that replaces it.
+
+**Direct groups**
+
+In dialog mode, a group with `"direct": true` acts as its setting while that setting is the only one of the group in view, e.g. a group with one setting, or a group whose other settings are hidden by a search. The setting must be a `button` or `radiobutton`.
+
+```json
+"interface_mouse": {
+    "label": "Mouse pointer size",
+    "category": "interface",
+    "direct": true
+}
+```
+
+* Clicking the group runs the setting's `onclick` actions in place of opening the dialog. Nothing happens while the setting's `enabled` condition is false.
+* As Kodi does for `<onclick>` tags, every `condition` is checked before any action runs, and the actions then run in order. Each action finishes before the next one starts, so an action such as `ReloadSkin()` runs after the changes before it.
+* The group's item carries the setting's state, which is updated when the view changes, e.g. after a click:
+
+| Infolabel | Description |
+| :--- | :--- |
+| `ListItem.Property(SettingType)` | `button` or `radiobutton`. Empty for groups that open the dialog. |
+| `ListItem.Property(SettingLabel2)` | The displayed `label2` of the setting. |
+| `ListItem.Property(SettingEnabled)` | `true` while the setting's `enabled` condition is true. |
+| `ListItem.Property(SettingSelected)` | Radiobuttons only. `true` while the setting's `selected` condition is true. |
+
+💡 Example: Show a radio indicator on direct radiobutton groups
+
+```xml
+<control type="image">
+    <visible>String.IsEqual(ListItem.Property(SettingType),radiobutton)</visible>
+    <texture>common/radio-off.png</texture>
+</control>
+<control type="image">
+    <visible>!String.IsEmpty(ListItem.Property(SettingSelected))</visible>
+    <texture>common/radio-on.png</texture>
+</control>
+```
+
+
 ## Template File
 
 The skin supplies a template named `script-skinvariables-skinsettings.xml` in each resolution folder, e.g. `1080i/script-skinvariables-skinsettings.xml`. It is a normal window file with these control ids:
@@ -477,18 +547,18 @@ The skin supplies a template named `script-skinvariables-skinsettings.xml` in ea
 | ID | Type | Description |
 | :--- | :--- | :--- |
 | `3` | grouplist | Required. The category list. Category buttons are added to it. |
-| `5` | grouplist | Required. The settings list. Group headings and settings are added to it. |
+| `5` | grouplist | Required. The settings list. Group headings and settings are added to it. In `dialog` group mode it goes in the dialog template instead. See Group Modes above. |
 | `6` | textbox | Required. Shows the description of the focused item. |
 | `10` | Any | Template for category buttons. Use a `togglebutton` to show the selected category. |
-| `14` | Any | Template for group headings. Usually a label. |
+| `14` | Any | Template for group headings. Usually a label. Not used in group list modes. |
+| `21` | list | The group list. Only needed in group list modes. See Group Modes above. |
 | `7` | Any | Template for `button` settings. |
 | `8` | Any | Template for `radiobutton` settings. |
 | `12` | edit | Template for the search box. Only needed when search is enabled. In `global` and `mixed` search modes this is the search box itself, so place it where it should show. |
-| `16` | slider, or a group holding one | Template for `slider` settings. See Slider above. |
 | `17` | Any | The tags button. Only needed when the `search` section has `tags`. Place it where it should show. |
 | `18` | radiobutton | The scope button. Only needed in `mixed` mode when the `search` section has `scope`. Place it where it should show. |
 
-The template controls, and any other controls with ids 7 to 18, are removed from the generated window. The exceptions are id `12` in `global` and `mixed` search modes, id `17` when the tags button is used and id `18` when the scope button is used. These stay where the skin placed them and keep their ids. A skin only needs templates for the control types its definition uses.
+The template controls, and any other controls with ids 7 to 15, 17 or 18, are removed from the generated window. The exceptions are id `12` in `global` and `mixed` search modes, id `17` when the tags button is used and id `18` when the scope button is used. These stay where the skin placed them and keep their ids. A skin only needs templates for the control types its definition uses.
 
 A template control can be a `<control>` with an `id` attribute, or an `<include>` that passes the id as a param. If the same id appears more than once, the first one in the file is used.
 
@@ -543,7 +613,6 @@ A template that has its own `<label>`, `<label2>` or `<hinttext>` keeps it. Use 
 
 * Any key of the entry with a text value can be used, including keys you add yourself, e.g. `"icon": "special://skin/extras/icons/clock.png"` is used as `$SUBSTITUTE[icon]`. Keys with numbers, lists or objects as values (such as `onclick`) cannot be used.
 * `$SUBSTITUTE[label]` can always be used. It is empty when the entry has no `label`. The search box uses the search `label` and its default, `$LOCALIZE[137]`. The `mixed` search category and the tags button use their own `label` and defaults.
-* `$SUBSTITUTE[steplabel]` can always be used on slider settings. See Slider above.
 * A localized string id in `label`, `label2`, `hinttext` or `description` is given as `$LOCALIZE[id]`, so it still shows as text when mixed with other text. All other values are given exactly as written.
 * Names can only use letters, numbers and underscores. A key such as `my.icon` or `my-icon` cannot be used.
 * Tags are only replaced in the text between tags, including in nested controls and in include params written as `<param name="x">$SUBSTITUTE[label]</param>`. Attributes, such as `<param name="x" value="..." />`, are not changed.
@@ -593,11 +662,13 @@ The script sets `<usealttexture>` on the selected category. With a togglebutton 
 </control>
 ```
 
-📝 The selected category stays selected while focus is in the settings list, so `$INFO[System.CurrentControl]` does not give its label there. To show the selected category's label, store it in a window property from the template's `<onfocus>`, e.g. `<onfocus>SetProperty(CategoryLabel,$INFO[System.CurrentControl])</onfocus>`.
+📝 The selected category stays selected while focus is in the settings list, so `$INFO[System.CurrentControl]` does not give its label there. Use `$INFO[Window.Property(SkinVariables.SkinSettings.Category.Label)]` to show the selected category's label.
 
 **Fallback to SettingsCategory.xml**
 
 If a resolution folder has no `script-skinvariables-skinsettings.xml`, the script uses the skin's `SettingsCategory.xml` as the template. Kodi uses the same ids in that window, so most skins work without a template file.
+
+❗ Important: `dialog` group mode has no fallback. It needs both of its templates. See Group Modes above.
 
 
 ## Window Properties and Control IDs
@@ -605,12 +676,16 @@ If a resolution folder has no `script-skinvariables-skinsettings.xml`, the scrip
 | Property | Description |
 | :--- | :--- |
 | `Window.Property(SkinVariables.SkinSettings.Category)` | The key of the selected category. In `category` and `mixed` search modes, the key of the search category is `SkinVariables.Search`. |
+| `Window.Property(SkinVariables.SkinSettings.Category.Label)` | The displayed label of the selected category. |
+| `Window.Property(SkinVariables.SkinSettings.Group)` | Group list modes only. The key of the selected group. See Group Modes above. |
+| `Window.Property(SkinVariables.SkinSettings.Group.Label)` | `dialog` group mode only, in the dialog. The displayed label of the opened group. The dialog also has `Group.Description` and `Group.Icon`. See Dialog mode above. |
 | `Window.Property(SkinVariables.SkinSettings.Search.Query)` | The current search words. See Search above. |
 | `Window.Property(SkinVariables.SkinSettings.Search.Tag)` | The displayed text of the selected tag. See Tags button above. |
 | `Window.Property(SkinVariables.SkinSettings.Search.Local)` | `mixed` search mode only. `true` while the search only covers the selected category. See Mixed search above. |
+| `Window.Property(SkinVariables.SkinSettings.Search.StoredQuery)` | `mixed` search mode with `autohide` only. The stored search words. See Mixed search above. |
+| `Window.Property(SkinVariables.SkinSettings.Search.StoredTag)` | `mixed` search mode with `autohide` only. The stored tag. See Mixed search above. |
 | `Window.Property(SkinVariables.SkinSettings.TopControlID)` | `global` and `mixed` search modes only. The id of the first setting that can be focused. See Global search above. |
 | `Window.Property(SkinVariables.SkinSettings.BottomControlID)` | `global` and `mixed` search modes only. The id of the last setting that can be focused. See Global search above. |
-| `Window.Property(SkinVariables.SkinSettings.KEY.Label)` | The label of the current step of the slider setting with the key `KEY`. See Slider above. |
 
 💡 Example: Show the selected category key in the header
 
@@ -627,6 +702,7 @@ The script assigns control ids from the position of each entry after sorting:
 | Settings | `-200000`, `-199999` ... |
 | Search box | `-200` in `category` mode, `-300000` in `local` mode, `12` in `global` and `mixed` modes. |
 | Tags button | `17` |
+| Group list | `21`. Groups are items in the list rather than controls in group list modes. |
 | Scope button | `18` |
 
 Category ids match the ids of Kodi's own settings category buttons, so actions such as `SetFocus(-200)` work as they do in Kodi's settings windows.
